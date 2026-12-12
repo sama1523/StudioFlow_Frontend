@@ -1,9 +1,4 @@
-// ========================================
-// StudioFlow Shared Administrator Functions
-// ========================================
-
-
-// 1. Require administrator authentication
+// StudioFlow shared administrator portal functions
 
 async function requireAdmin() {
 
@@ -26,8 +21,7 @@ async function requireAdmin() {
     return user;
 }
 
-
-// 2. Protected administrator API requests
+// Authenticated administrator API requests
 
 async function adminRequest(
     endpoint,
@@ -54,7 +48,6 @@ async function adminRequest(
 
             result.data?.message ||
             'Unable to complete administrator request.'
-
         );
 
         error.status = result.status;
@@ -65,18 +58,16 @@ async function adminRequest(
     return result.data;
 }
 
-
-// 3. Administrator date formatting
+// Date and time formatting
 
 function adminFormatDateTime(value) {
 
-    if (!value) {
-        return '—';
-    }
+    if (!value) return '—';
 
     const date = new Date(value);
 
     if (Number.isNaN(date.getTime())) {
+
         return 'Unavailable';
     }
 
@@ -92,8 +83,7 @@ function adminFormatDateTime(value) {
     }).format(date);
 }
 
-
-// 4. Currency formatting
+// Currency formatting
 
 function adminMoney(value) {
 
@@ -102,6 +92,7 @@ function adminMoney(value) {
         value === undefined ||
         !Number.isFinite(Number(value))
     ) {
+
         return '—';
     }
 
@@ -114,8 +105,7 @@ function adminMoney(value) {
     }).format(Number(value));
 }
 
-
-// 5. Human-readable labels
+// Format database labels
 
 function adminLabel(value) {
 
@@ -123,11 +113,13 @@ function adminLabel(value) {
 
         .replace(/_/g, ' ')
 
-        .replace(/\b\w/g, letter => letter.toUpperCase());
+        .replace(
+            /\b\w/g,
+            letter => letter.toUpperCase()
+        );
 }
 
-
-// 6. Status badges
+// Administrator status badges
 
 function adminStatusBadge(status) {
 
@@ -148,7 +140,6 @@ function adminStatusBadge(status) {
         'left',
         'active',
         'inactive'
-
     ];
 
     const safeStatus = allowedStatuses.includes(status)
@@ -158,18 +149,13 @@ function adminStatusBadge(status) {
         : 'unknown';
 
     return `
-
         <span class="admin-status admin-status-${safeStatus}">
-
             ${esc(adminLabel(status))}
-
         </span>
-
     `;
 }
 
-
-// 7. Shared administrator navigation
+// Shared administrator navigation
 
 function renderAdminNavigation(activePage) {
 
@@ -177,56 +163,72 @@ function renderAdminNavigation(activePage) {
 
         {
             title: 'Overview',
+
             items: [
+
                 ['dashboard', 'admin.html', 'Dashboard']
             ]
         },
 
         {
             title: 'Studio Management',
+
             items: [
+
                 ['classes', 'admin-classes.html', 'Classes'],
+
                 ['instructors', 'admin-instructors.html', 'Instructors'],
+
                 ['sessions', 'admin-sessions.html', 'Sessions']
             ]
         },
 
         {
             title: 'Customer Operations',
+
             items: [
+
                 ['customers', 'admin-customers.html', 'Customers'],
+
                 ['bookings', 'admin-bookings.html', 'Bookings'],
+
                 ['waitlist', 'admin-waitlist.html', 'Waitlist'],
+
                 ['attendance', 'admin-attendance.html', 'Attendance']
             ]
         },
 
         {
             title: 'Financial Management',
+
             items: [
+
                 ['packs', 'admin-packs.html', 'Class Packs'],
+
                 ['purchases', 'admin-purchases.html', 'Purchase Requests'],
+
                 ['credits', 'admin-credits.html', 'Credit Adjustments']
             ]
         },
 
         {
             title: 'Settings',
+
             items: [
+
                 ['policies', 'admin-policies.html', 'Studio Policies']
             ]
         }
-
     ];
 
-    // Add page identifiers here as management pages
-    // are implemented in Step 17.
-
     const availablePages = new Set([
+
         'dashboard',
         'classes',
         'instructors',
-        'sessions'
+        'sessions',
+        'packs',
+        'purchases'
     ]);
 
     const container = document.getElementById(
@@ -242,7 +244,6 @@ function renderAdminNavigation(activePage) {
             <strong>Administration</strong>
 
         </div>
-
     `;
 
     groups.forEach(group => {
@@ -264,6 +265,7 @@ function renderAdminNavigation(activePage) {
             const available = availablePages.has(id);
 
             const link = document.createElement(
+
                 available ? 'a' : 'span'
             );
 
@@ -283,25 +285,26 @@ function renderAdminNavigation(activePage) {
                         'aria-current',
                         'page'
                     );
-
                 }
 
             } else {
 
-                link.classList.add('admin-nav-unavailable');
+                link.classList.add(
+                    'admin-nav-unavailable'
+                );
 
-                link.setAttribute('aria-disabled', 'true');
+                link.setAttribute(
+                    'aria-disabled',
+                    'true'
+                );
 
                 link.title = 'Coming in Step 17';
-
             }
 
             section.appendChild(link);
-
         });
 
         container.appendChild(section);
-
     });
 
     const footer = document.createElement('div');
@@ -310,7 +313,8 @@ function renderAdminNavigation(activePage) {
 
     footer.innerHTML = `
 
-        <a href="index.html" class="admin-nav-link">
+        <a href="index.html"
+           class="admin-nav-link">
             View Public Website
         </a>
 
@@ -319,76 +323,64 @@ function renderAdminNavigation(activePage) {
                 class="admin-nav-link admin-logout-button">
             Log Out
         </button>
-
     `;
 
     container.appendChild(footer);
 
-    document.getElementById(
-        'adminLogoutButton'
-    ).addEventListener('click', async event => {
+    document.getElementById('adminLogoutButton')
 
-        const button = event.currentTarget;
+        .addEventListener('click', async event => {
 
-        button.disabled = true;
+            const button = event.currentTarget;
 
-        try {
+            button.disabled = true;
 
-            await logout();
+            try {
 
-        } catch (error) {
+                await logout();
 
-            alert(error.message || 'Logout failed.');
+            } catch (error) {
 
-            button.disabled = false;
+                alert(error.message || 'Logout failed.');
 
-        }
-
-    });
+                button.disabled = false;
+            }
+        });
 }
 
-
-// 8. Render administrator header
+// Shared administrator header
 
 function renderAdminHeader(user) {
 
-    document.getElementById(
-        'adminHeaderName'
-    ).textContent = user.fullName;
+    document.getElementById('adminHeaderName')
+        .textContent = user.fullName;
 
-    document.getElementById(
-        'adminAvatar'
-    ).textContent = String(user.fullName)
+    document.getElementById('adminAvatar')
+        .textContent = String(user.fullName)
 
-        .trim()
+            .trim()
 
-        .split(/\s+/)
+            .split(/\s+/)
 
-        .slice(0, 2)
+            .slice(0, 2)
 
-        .map(part => part.charAt(0).toUpperCase())
+            .map(part => part.charAt(0).toUpperCase())
 
-        .join('');
+            .join('');
 }
 
-
-// 9. Shared empty state
+// Empty state
 
 function adminEmptyState(message) {
 
     return `
-
         <div class="admin-empty-state">
-
             ${esc(message)}
-
         </div>
-
     `;
 }
 
-
-// 10. Shared table generator
+// Shared administrator table
 
 function renderAdminTable(
     containerId,
@@ -451,20 +443,16 @@ function renderAdminTable(
             </table>
 
         </div>
-
     `;
 }
 
-
-// 11. Initialize protected administrator portal
+// Initialize administrator portal
 
 async function initializeAdminPortal(activePage) {
 
     const user = await requireAdmin();
 
-    if (!user) {
-        return null;
-    }
+    if (!user) return null;
 
     renderAdminNavigation(activePage);
 
