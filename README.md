@@ -14,3 +14,29 @@ reservations and track fitness progress.
 - JavaScript
 - Bootstrap
 - Fetch API
+
+## Third-Party Libraries
+
+### Bootstrap
+
+- Version: 5.3.9
+- Licence: MIT
+- Source: https://getbootstrap.com/
+- Purpose: Responsive layouts, navigation, forms,
+  buttons and cards.
+
+Bootstrap is stored locally within the assets directory
+to support offline functionality.
+
+## Frontend Design
+
+The user interface follows the Rose Wellness Retreat
+theme, using muted rose, powder pink, sand and warm
+neutral colours.
+
+## Backend Communication
+
+The frontend communicates with the StudioFlow backend
+through REST APIs using the Fetch API and HTTP.
+
+Authentication is handled through JWT cookies.
