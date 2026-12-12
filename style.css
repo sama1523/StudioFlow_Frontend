@@ -3909,3 +3909,228 @@ img {
         gap: 10px;
     }
 }
+
+/* ========================================
+   26. Customer Profile and Account Security
+   ======================================== */
+
+/* 26.1 Profile summary */
+
+.profile-summary {
+    display: flex;
+    align-items: center;
+    gap: 26px;
+    background: var(--powder-pink);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 30px;
+    box-shadow: var(--shadow);
+}
+
+.profile-avatar {
+    display: grid;
+    place-items: center;
+    width: 100px;
+    height: 100px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: var(--deep-rose);
+    color: var(--white);
+    font-family: var(--heading-font);
+    font-size: 2.5rem;
+}
+
+.profile-summary-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.profile-summary-content h2 {
+    font-family: var(--heading-font);
+    color: var(--dark-brown);
+    overflow-wrap: anywhere;
+}
+
+.profile-summary-content p {
+    color: var(--muted-text);
+    overflow-wrap: anywhere;
+}
+
+.profile-member-badge {
+    display: inline-block;
+    background: var(--white);
+    color: var(--deep-rose);
+    border-radius: 20px;
+    padding: 7px 14px;
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+.profile-member-since {
+    padding: 20px;
+    background: var(--ivory);
+    border-radius: 12px;
+}
+
+.profile-member-since span {
+    display: block;
+    color: var(--muted-text);
+    font-size: 0.8rem;
+    margin-bottom: 8px;
+}
+
+.profile-member-since strong {
+    color: var(--deep-rose);
+}
+
+/* 26.2 Profile panels */
+
+.profile-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    align-items: start;
+}
+
+.profile-panel {
+    padding: 30px;
+}
+
+.profile-panel form {
+    margin-top: 25px;
+}
+
+.profile-panel .form-label {
+    color: var(--dark-brown);
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+/* 26.3 Weekly goal */
+
+.profile-goal-summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    background: var(--ivory);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px;
+}
+
+.profile-goal-summary span {
+    display: block;
+    color: var(--muted-text);
+    font-size: 0.8rem;
+}
+
+.profile-goal-summary strong {
+    display: block;
+    color: var(--deep-rose);
+    font-family: var(--heading-font);
+    font-size: 1.3rem;
+    margin-top: 5px;
+}
+
+/* 26.4 Password requirements */
+
+.profile-password-rules {
+    background: var(--ivory);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px;
+}
+
+.profile-password-rules p {
+    color: var(--dark-brown);
+    font-weight: 600;
+    font-size: 0.85rem;
+    margin-bottom: 10px;
+}
+
+.profile-password-rules ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.profile-password-rules li {
+    font-size: 0.8rem;
+    color: var(--muted-text);
+    margin-bottom: 7px;
+}
+
+.profile-password-rules li::before {
+    content: "○";
+    margin-right: 10px;
+}
+
+.profile-password-rules li.valid {
+    color: var(--success);
+}
+
+.profile-password-rules li.valid::before {
+    content: "✓";
+}
+
+.profile-password-match {
+    color: var(--success) !important;
+}
+
+.profile-password-mismatch {
+    color: var(--danger) !important;
+}
+
+/* 26.5 Security notice */
+
+.profile-security-note {
+    background: var(--sand);
+    border-radius: 12px;
+    padding: 16px;
+    color: var(--dark-brown);
+    font-size: 0.85rem;
+    line-height: 1.7;
+}
+
+#profilePageMessage[hidden],
+#profileFormMessage[hidden],
+#passwordFormMessage[hidden] {
+    display: none !important;
+}
+
+/* 26.6 Responsive layout */
+
+@media (max-width: 1199.98px) {
+
+    .profile-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 575.98px) {
+
+    .profile-summary {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 22px;
+    }
+
+    .profile-avatar {
+        width: 75px;
+        height: 75px;
+        font-size: 2rem;
+    }
+
+    .profile-member-since {
+        width: 100%;
+    }
+
+    .profile-panel {
+        padding: 22px;
+    }
+
+    .profile-goal-summary {
+        flex-wrap: wrap;
+    }
+}
