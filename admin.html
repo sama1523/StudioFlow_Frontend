@@ -2,51 +2,470 @@
 <html lang="en">
 
 <head>
-
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
+    <title>Administration | StudioFlow</title>
 
-    <title>StudioFlow Administration</title>
-
-    <link rel="stylesheet"
-          href="assets/css/bootstrap.min.css">
-
+    <link rel="stylesheet" href="assets/css/bootstrap.min.css">
     <link rel="stylesheet" href="style.css">
-
 </head>
 
-<body>
+<body class="admin-page">
 
-    <main class="container section-padding text-center">
+    <div id="adminPortalMessage" class="container py-4" role="status">
+        Loading administrator portal...
+    </div>
 
-        <p class="section-label">
-            Studio Management
-        </p>
+    <div id="adminPortal" hidden>
 
-        <h1 id="welcomeHeading" class="section-title">
-            Verifying authentication...
-        </h1>
+        <header class="admin-header">
 
-        <div id="dashboardContent" hidden>
+            <div class="d-flex align-items-center gap-3">
 
-            <p>
-                Your administration dashboard is coming soon.
-            </p>
+                <button class="btn btn-outline-rose d-lg-none"
+                        type="button"
+                        data-bs-toggle="collapse"
+                        data-bs-target="#adminSidebar"
+                        aria-controls="adminSidebar"
+                        aria-expanded="false">
+                    Menu
+                </button>
 
-            <button id="logoutButton"
-                    class="btn btn-rose">
-                Log out
-            </button>
+                <a href="admin.html" class="brand-name">
+                    StudioFlow
+                </a>
+
+                <span class="admin-header-label">
+                    Studio Management
+                </span>
+
+            </div>
+
+            <div class="admin-account">
+
+                <div>
+                    <strong id="adminHeaderName"></strong>
+                    <small>Administrator</small>
+                </div>
+
+                <div id="adminAvatar" class="admin-avatar"></div>
+
+            </div>
+
+        </header>
+
+        <div class="admin-layout">
+
+            <aside id="adminSidebar"
+                   class="admin-sidebar collapse d-lg-block">
+
+                <div id="adminNavigation"></div>
+
+            </aside>
+
+            <main class="admin-main">
+
+                <!-- 1. Dashboard introduction -->
+
+                <section class="admin-welcome">
+
+                    <div>
+
+                        <p class="section-label">
+                            Studio Operations
+                        </p>
+
+                        <h1>Business Overview.</h1>
+
+                        <p>
+                            Monitor studio performance, customer activity,
+                            attendance and financial operations.
+                        </p>
+
+                        <span id="adminCurrentDate"></span>
+
+                    </div>
+
+                    <button id="refreshAdminDashboard"
+                            class="btn btn-rose"
+                            type="button">
+                        Refresh Dashboard
+                    </button>
+
+                </section>
+
+                <div id="adminDashboardMessage"
+                     class="alert mt-3"
+                     role="status"
+                     hidden></div>
+
+                <!-- 2. Financial and operational metrics -->
+
+                <section class="admin-kpi-grid mt-4">
+
+                    <article class="admin-kpi admin-kpi-primary">
+
+                        <span>Approved Purchase Revenue</span>
+
+                        <strong id="adminTotalRevenue">—</strong>
+
+                        <small>
+                            All approved class pack purchases
+                        </small>
+
+                    </article>
+
+                    <article class="admin-kpi">
+
+                        <span>This Month's Revenue</span>
+
+                        <strong id="adminMonthlyRevenue">—</strong>
+
+                        <small>Approved purchases this month</small>
+
+                    </article>
+
+                    <article class="admin-kpi">
+
+                        <span>Active Customers</span>
+
+                        <strong id="adminActiveCustomers">—</strong>
+
+                        <small id="adminCustomerSummary">—</small>
+
+                    </article>
+
+                    <article class="admin-kpi">
+
+                        <span>Upcoming Sessions</span>
+
+                        <strong id="adminUpcomingSessions">—</strong>
+
+                        <small id="adminSessionSummary">—</small>
+
+                    </article>
+
+                    <article class="admin-kpi">
+
+                        <span>Total Bookings</span>
+
+                        <strong id="adminTotalBookings">—</strong>
+
+                        <small id="adminBookingSummary">—</small>
+
+                    </article>
+
+                    <article class="admin-kpi">
+
+                        <span>Attendance Rate</span>
+
+                        <strong id="adminAttendanceRate">—</strong>
+
+                        <small id="adminAttendanceSummary">—</small>
+
+                    </article>
+
+                    <article class="admin-kpi">
+
+                        <span>Pending Purchase Requests</span>
+
+                        <strong id="adminPendingPurchases">—</strong>
+
+                        <small>Awaiting administrator review</small>
+
+                    </article>
+
+                    <article class="admin-kpi">
+
+                        <span>Active Waitlist Entries</span>
+
+                        <strong id="adminWaitingCount">—</strong>
+
+                        <small id="adminWaitlistSummary">—</small>
+
+                    </article>
+
+                </section>
+
+                <!-- 3. Pending purchase requests -->
+
+                <section class="admin-panel mt-4">
+
+                    <div class="admin-panel-heading">
+
+                        <div>
+
+                            <p class="section-label">Action Centre</p>
+
+                            <h2>Pending Purchase Requests</h2>
+
+                            <p>Class pack requests awaiting approval.</p>
+
+                        </div>
+
+                        <button type="button"
+                                class="btn btn-outline-rose"
+                                disabled>
+                            Manage Purchases — Coming Soon
+                        </button>
+
+                    </div>
+
+                    <div id="pendingPurchaseContainer"></div>
+
+                </section>
+
+                <!-- 4. Revenue and attendance -->
+
+                <section class="admin-chart-grid mt-4">
+
+                    <article class="admin-panel">
+
+                        <div class="admin-panel-heading">
+
+                            <div>
+
+                                <p class="section-label">
+                                    Financial Performance
+                                </p>
+
+                                <h2>Monthly Revenue</h2>
+
+                                <p>Approved class pack purchases in EGP.</p>
+
+                            </div>
+
+                        </div>
+
+                        <div id="monthlyRevenueChart"
+                             class="admin-revenue-chart"></div>
+
+                    </article>
+
+                    <article class="admin-panel">
+
+                        <div class="admin-panel-heading">
+
+                            <div>
+
+                                <p class="section-label">
+                                    Studio Attendance
+                                </p>
+
+                                <h2>Attendance Distribution</h2>
+
+                            </div>
+
+                        </div>
+
+                        <div id="attendanceChart"
+                             class="admin-attendance-chart">
+
+                            <div id="attendanceDonut"
+                                 class="admin-donut"
+                                 role="img"
+                                 aria-label="Attendance distribution">
+
+                                <div class="admin-donut-centre">
+
+                                    <strong id="attendanceDonutValue">—</strong>
+
+                                    <small>Attendance</small>
+
+                                </div>
+
+                            </div>
+
+                            <div class="admin-chart-legend">
+
+                                <div>
+
+                                    <span class="admin-legend-dot attended"></span>
+
+                                    Attended
+
+                                    <strong id="chartAttended">—</strong>
+
+                                </div>
+
+                                <div>
+
+                                    <span class="admin-legend-dot no-show"></span>
+
+                                    No-shows
+
+                                    <strong id="chartNoShows">—</strong>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </article>
+
+                </section>
+
+                <!-- 5. Booking and waitlist statistics -->
+
+                <section class="admin-chart-grid mt-4">
+
+                    <article class="admin-panel">
+
+                        <div class="admin-panel-heading">
+
+                            <div>
+                                <p class="section-label">Reservations</p>
+                                <h2>Booking Distribution</h2>
+                            </div>
+
+                        </div>
+
+                        <div id="bookingDistribution"></div>
+
+                    </article>
+
+                    <article class="admin-panel">
+
+                        <div class="admin-panel-heading">
+
+                            <div>
+                                <p class="section-label">Capacity Management</p>
+                                <h2>Waitlist Outcomes</h2>
+                            </div>
+
+                        </div>
+
+                        <div id="waitlistDistribution"></div>
+
+                    </article>
+
+                </section>
+
+                <!-- 6. Class popularity -->
+
+                <section class="admin-chart-grid mt-4">
+
+                    <article class="admin-panel">
+
+                        <div class="admin-panel-heading">
+
+                            <div>
+                                <p class="section-label">Customer Demand</p>
+                                <h2>Popular Classes</h2>
+                                <p>Bookings excluding cancellations.</p>
+                            </div>
+
+                        </div>
+
+                        <div id="popularClassesChart"></div>
+
+                    </article>
+
+                    <article class="admin-panel">
+
+                        <div class="admin-panel-heading">
+
+                            <div>
+                                <p class="section-label">Studio Services</p>
+                                <h2>Pilates vs Yoga</h2>
+                            </div>
+
+                        </div>
+
+                        <div id="categoryPerformanceContainer"></div>
+
+                    </article>
+
+                </section>
+
+                <!-- 7. Instructor performance -->
+
+                <section class="admin-panel mt-4">
+
+                    <div class="admin-panel-heading">
+
+                        <div>
+                            <p class="section-label">Studio Team</p>
+                            <h2>Instructor Performance</h2>
+                        </div>
+
+                    </div>
+
+                    <div id="instructorPerformanceContainer"></div>
+
+                </section>
+
+                <!-- 8. Class pack performance -->
+
+                <section class="admin-panel mt-4">
+
+                    <div class="admin-panel-heading">
+
+                        <div>
+                            <p class="section-label">Sales Performance</p>
+                            <h2>Class Pack Performance</h2>
+                        </div>
+
+                    </div>
+
+                    <div id="packagePerformanceContainer"></div>
+
+                </section>
+
+                <!-- 9. Recent bookings -->
+
+                <section class="admin-panel mt-4">
+
+                    <div class="admin-panel-heading">
+
+                        <div>
+                            <p class="section-label">Recent Activity</p>
+                            <h2>Latest Bookings</h2>
+                        </div>
+
+                    </div>
+
+                    <div id="recentBookingsContainer"></div>
+
+                </section>
+
+                <!-- 10. Recent purchases -->
+
+                <section class="admin-panel mt-4">
+
+                    <div class="admin-panel-heading">
+
+                        <div>
+                            <p class="section-label">Financial Activity</p>
+                            <h2>Latest Purchase Requests</h2>
+                        </div>
+
+                    </div>
+
+                    <div id="recentPurchasesContainer"></div>
+
+                </section>
+
+                <footer class="admin-footer">
+
+                    <span>StudioFlow Administration</span>
+
+                    <span id="adminLastUpdated">Not yet refreshed</span>
+
+                </footer>
+
+            </main>
 
         </div>
 
-    </main>
+    </div>
 
+    <script src="assets/js/bootstrap.bundle.min.js"></script>
     <script src="config.js"></script>
+    <script src="admin-common.js"></script>
     <script src="admin.js"></script>
 
 </body>
-
 </html>
