@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Profile | StudioFlow</title>
+
+    <link rel="stylesheet" href="assets/css/bootstrap.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="customer-page">
+
+    <div id="portalMessage" class="container py-4" role="status">
+        Loading your profile...
+    </div>
+
+    <div id="customerPortal" hidden>
+
+        <header class="customer-header">
+
+            <div class="container-fluid customer-header-inner">
+
+                <div class="d-flex align-items-center gap-3">
+
+                    <button type="button"
+                            class="btn btn-outline-rose d-lg-none"
+                            data-bs-toggle="collapse"
+                            data-bs-target="#customerSidebar"
+                            aria-controls="customerSidebar"
+                            aria-expanded="false">
+                        Menu
+                    </button>
+
+                    <a href="home.html" class="brand-name">
+                        StudioFlow
+                    </a>
+
+                </div>
+
+                <div class="customer-header-actions">
+
+                    <a href="notifications.html"
+                       class="customer-notification-link">
+
+                        Notifications
+
+                        <span id="notificationBadge"
+                              class="notification-count"
+                              hidden></span>
+
+                    </a>
+
+                    <a href="profile.html"
+                       class="customer-account-link">
+
+                        <span id="customerHeaderName"></span>
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </header>
+
+        <div class="customer-layout">
+
+            <aside id="customerSidebar"
+                   class="customer-sidebar collapse d-lg-block">
+
+                <div id="customerNavigation"></div>
+
+            </aside>
+
+            <main class="customer-main">
+
+                <!-- 1. Profile banner -->
+
+                <section class="bookings-banner">
+
+                    <div class="bookings-banner-content">
+
+                        <p class="section-label">
+                            Your Space, Your Journey
+                        </p>
+
+                        <h1>My Profile.</h1>
+
+                        <p>
+                            Personalize your StudioFlow experience,
+                            manage your account information and
+                            keep your account protected.
+                        </p>
+
+                    </div>
+
+                    <img src="assets/images/interior.jpeg"
+                         class="bookings-banner-image"
+                         alt="StudioFlow studio interior">
+
+                </section>
+
+                <!-- 2. Account summary -->
+
+                <section class="profile-summary mt-4">
+
+                    <div id="profileAvatar"
+                         class="profile-avatar"
+                         aria-hidden="true">
+                        —
+                    </div>
+
+                    <div class="profile-summary-content">
+
+                        <p class="section-label">
+                            StudioFlow Member
+                        </p>
+
+                        <h2 id="profileDisplayName">—</h2>
+
+                        <p id="profileDisplayEmail">—</p>
+
+                        <span class="profile-member-badge">
+                            Customer Account
+                        </span>
+
+                    </div>
+
+                    <div class="profile-member-since">
+
+                        <span>Member Since</span>
+
+                        <strong id="profileCreatedAt">—</strong>
+
+                    </div>
+
+                </section>
+
+                <div id="profilePageMessage"
+                     class="alert mt-4"
+                     role="status"
+                     hidden></div>
+
+                <div class="profile-grid mt-4">
+
+                    <!-- 3. Personal information -->
+
+                    <section class="dashboard-card profile-panel">
+
+                        <p class="section-label">
+                            Personal Information
+                        </p>
+
+                        <h2 class="section-title">
+                            Account Details
+                        </h2>
+
+                        <p class="dashboard-muted">
+                            Keep your personal details up to date.
+                        </p>
+
+                        <form id="profileForm">
+
+                            <div class="mb-3">
+
+                                <label for="profileFullName"
+                                       class="form-label">
+                                    Full Name
+                                </label>
+
+                                <input type="text"
+                                       id="profileFullName"
+                                       class="form-control"
+                                       minlength="2"
+                                       maxlength="150"
+                                       autocomplete="name"
+                                       required>
+
+                            </div>
+
+                            <div class="mb-3">
+
+                                <label for="profileEmail"
+                                       class="form-label">
+                                    Email Address
+                                </label>
+
+                                <input type="email"
+                                       id="profileEmail"
+                                       class="form-control"
+                                       maxlength="255"
+                                       autocomplete="email"
+                                       required>
+
+                            </div>
+
+                            <div class="mb-3">
+
+                                <label for="profileGender"
+                                       class="form-label">
+                                    Gender
+                                </label>
+
+                                <select id="profileGender"
+                                        class="form-select"
+                                        required>
+
+                                    <option value="">Select Gender</option>
+                                    <option value="female">Female</option>
+                                    <option value="male">Male</option>
+
+                                </select>
+
+                                <small class="dashboard-muted">
+                                    Used to determine session eligibility.
+                                </small>
+
+                            </div>
+
+                            <div class="mb-3">
+
+                                <label for="profileExperience"
+                                       class="form-label">
+                                    Experience Level
+                                </label>
+
+                                <select id="profileExperience"
+                                        class="form-select"
+                                        required>
+
+                                    <option value="">Select Level</option>
+                                    <option value="beginner">Beginner</option>
+                                    <option value="intermediate">Intermediate</option>
+                                    <option value="advanced">Advanced</option>
+
+                                </select>
+
+                            </div>
+
+                            <div class="profile-goal-summary">
+
+                                <div>
+
+                                    <span>Weekly Attendance Goal</span>
+
+                                    <strong id="profileWeeklyGoal">—</strong>
+
+                                </div>
+
+                                <a href="progress.html"
+                                   class="btn btn-outline-rose btn-sm">
+                                    Edit Goal
+                                </a>
+
+                            </div>
+
+                            <div id="profileFormMessage"
+                                 class="alert mt-3"
+                                 role="status"
+                                 hidden></div>
+
+                            <div class="d-flex flex-wrap gap-2 mt-4">
+
+                                <button type="submit"
+                                        id="saveProfileButton"
+                                        class="btn btn-rose"
+                                        disabled>
+                                    Save Changes
+                                </button>
+
+                                <button type="button"
+                                        id="resetProfileButton"
+                                        class="btn btn-outline-rose">
+                                    Reset
+                                </button>
+
+                            </div>
+
+                        </form>
+
+                    </section>
+
+                    <!-- 4. Password management -->
+
+                    <section class="dashboard-card profile-panel">
+
+                        <p class="section-label">
+                            Account Security
+                        </p>
+
+                        <h2 class="section-title">
+                            Change Password
+                        </h2>
+
+                        <p class="dashboard-muted">
+                            Protect your account with a strong password.
+                        </p>
+
+                        <form id="passwordForm">
+
+                            <div class="mb-3">
+
+                                <label for="currentPassword"
+                                       class="form-label">
+                                    Current Password
+                                </label>
+
+                                <div class="password-wrapper">
+
+                                    <input type="password"
+                                           id="currentPassword"
+                                           class="form-control"
+                                           autocomplete="current-password"
+                                           required>
+
+                                    <button type="button"
+                                            class="password-toggle"
+                                            data-password-target="currentPassword"
+                                            aria-pressed="false">
+                                        Show
+                                    </button>
+
+                                </div>
+
+                            </div>
+
+                            <div class="mb-3">
+
+                                <label for="newPassword"
+                                       class="form-label">
+                                    New Password
+                                </label>
+
+                                <div class="password-wrapper">
+
+                                    <input type="password"
+                                           id="newPassword"
+                                           class="form-control"
+                                           autocomplete="new-password"
+                                           required>
+
+                                    <button type="button"
+                                            class="password-toggle"
+                                            data-password-target="newPassword"
+                                            aria-pressed="false">
+                                        Show
+                                    </button>
+
+                                </div>
+
+                            </div>
+
+                            <div class="profile-password-rules mb-3">
+
+                                <p>Password requirements</p>
+
+                                <ul>
+                                    <li id="ruleLength">At least 8 characters</li>
+                                    <li id="ruleUppercase">One uppercase letter</li>
+                                    <li id="ruleLowercase">One lowercase letter</li>
+                                    <li id="ruleNumber">One number</li>
+                                    <li id="ruleSpecial">One special character</li>
+                                    <li id="ruleBytes">Maximum 72 UTF-8 bytes</li>
+                                </ul>
+
+                            </div>
+
+                            <div class="mb-3">
+
+                                <label for="confirmNewPassword"
+                                       class="form-label">
+                                    Confirm New Password
+                                </label>
+
+                                <div class="password-wrapper">
+
+                                    <input type="password"
+                                           id="confirmNewPassword"
+                                           class="form-control"
+                                           autocomplete="new-password"
+                                           required>
+
+                                    <button type="button"
+                                            class="password-toggle"
+                                            data-password-target="confirmNewPassword"
+                                            aria-pressed="false">
+                                        Show
+                                    </button>
+
+                                </div>
+
+                            </div>
+
+                            <small id="passwordMatchMessage"
+                                   class="dashboard-muted"></small>
+
+                            <div class="profile-security-note mt-3">
+
+                                You will be asked to log in again
+                                after successfully changing your password.
+
+                            </div>
+
+                            <div id="passwordFormMessage"
+                                 class="alert mt-3"
+                                 role="status"
+                                 hidden></div>
+
+                            <button type="submit"
+                                    id="changePasswordButton"
+                                    class="btn btn-rose mt-4"
+                                    disabled>
+                                Update Password
+                            </button>
+
+                        </form>
+
+                    </section>
+
+                </div>
+
+                <!-- 5. Privacy information -->
+
+                <section class="progress-information mt-4">
+
+                    <h2 class="dashboard-heading">
+                        Your Privacy Matters
+                    </h2>
+
+                    <p>
+                        Your personal information, reservations,
+                        credit history and waitlist position are
+                        accessible through your authenticated account.
+                    </p>
+
+                    <p class="mb-0">
+                        Your password is stored as a secure password hash.
+                        StudioFlow never displays your stored password.
+                    </p>
+
+                </section>
+
+            </main>
+
+        </div>
+
+    </div>
+
+    <script src="assets/js/bootstrap.bundle.min.js"></script>
+    <script src="config.js"></script>
+    <script src="customer.js"></script>
+    <script src="profile.js"></script>
+
+</body>
+</html>

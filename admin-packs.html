@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Manage Class Packs | StudioFlow</title>
+
+    <link rel="stylesheet" href="assets/css/bootstrap.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="admin-page" data-finance-page="packs">
+
+    <div id="financeLoading" class="container py-4">
+        Loading financial management...
+    </div>
+
+    <div id="financePortal" hidden>
+
+        <header class="admin-header">
+
+            <div class="d-flex align-items-center gap-3">
+
+                <button class="btn btn-outline-rose d-lg-none"
+                        data-bs-toggle="collapse"
+                        data-bs-target="#adminSidebar">
+                    Menu
+                </button>
+
+                <a href="admin.html" class="brand-name">
+                    StudioFlow
+                </a>
+
+                <span class="admin-header-label">
+                    Studio Management
+                </span>
+
+            </div>
+
+            <div class="admin-account">
+
+                <div>
+                    <strong id="adminHeaderName"></strong>
+                    <small>Administrator</small>
+                </div>
+
+                <div id="adminAvatar" class="admin-avatar"></div>
+
+            </div>
+
+        </header>
+
+        <div class="admin-layout">
+
+            <aside id="adminSidebar"
+                   class="admin-sidebar collapse d-lg-block">
+
+                <div id="adminNavigation"></div>
+
+            </aside>
+
+            <main class="admin-main">
+
+                <section class="admin-welcome">
+
+                    <div>
+                        <p class="section-label">
+                            Financial Management
+                        </p>
+
+                        <h1>Manage Class Packs</h1>
+
+                        <p>
+                            Create and maintain studio credit packages.
+                        </p>
+                    </div>
+
+                    <button id="addPackButton"
+                            class="btn btn-rose">
+                        Add Package
+                    </button>
+
+                </section>
+
+                <div id="financeMessage"
+                     class="alert mt-4"
+                     role="status"
+                     hidden></div>
+
+                <section class="admin-kpi-grid mt-4">
+
+                    <article class="admin-kpi-card">
+
+                        <p class="admin-kpi-label">
+                            Total Packages
+                        </p>
+
+                        <h2 id="totalPacks"
+                            class="admin-kpi-value">—</h2>
+
+                    </article>
+
+                    <article class="admin-kpi-card">
+
+                        <p class="admin-kpi-label">
+                            Active Packages
+                        </p>
+
+                        <h2 id="activePacks"
+                            class="admin-kpi-value">—</h2>
+
+                    </article>
+
+                    <article class="admin-kpi-card">
+
+                        <p class="admin-kpi-label">
+                            Inactive Packages
+                        </p>
+
+                        <h2 id="inactivePacks"
+                            class="admin-kpi-value">—</h2>
+
+                    </article>
+
+                </section>
+
+                <section class="admin-panel mt-4">
+
+                    <div class="admin-panel-heading">
+
+                        <h2>Package Catalogue</h2>
+
+                        <button id="refreshFinance"
+                                class="btn btn-outline-rose">
+                            Refresh
+                        </button>
+
+                    </div>
+
+                    <div class="management-filters">
+
+                        <input id="financeSearch"
+                               class="form-control"
+                               type="search"
+                               placeholder="Search packages..."
+                               aria-label="Search packages">
+
+                        <select id="financeStatus"
+                                class="form-select"
+                                aria-label="Filter by status">
+
+                            <option value="all">All statuses</option>
+                            <option value="active">Active</option>
+                            <option value="inactive">Inactive</option>
+
+                        </select>
+
+                    </div>
+
+                    <p id="financeRecordCount"
+                       class="management-result-count"></p>
+
+                    <div class="table-responsive">
+
+                        <table class="table admin-table align-middle">
+
+                            <thead>
+
+                                <tr>
+                                    <th>Package</th>
+                                    <th>Credits</th>
+                                    <th>Price</th>
+                                    <th>Validity</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+
+                            </thead>
+
+                            <tbody id="financeRecords"></tbody>
+
+                        </table>
+
+                    </div>
+
+                </section>
+
+            </main>
+
+        </div>
+
+    </div>
+
+    <!-- Create and edit package modal -->
+
+    <div class="modal fade"
+         id="packModal"
+         tabindex="-1"
+         aria-labelledby="packModalTitle"
+         aria-hidden="true">
+
+        <div class="modal-dialog modal-lg modal-dialog-scrollable">
+
+            <div class="modal-content management-modal">
+
+                <div class="modal-header">
+
+                    <h2 class="modal-title fs-4"
+                        id="packModalTitle">
+                        Add Package
+                    </h2>
+
+                    <button type="button"
+                            class="btn-close"
+                            data-bs-dismiss="modal"
+                            aria-label="Close"></button>
+
+                </div>
+
+                <form id="packForm">
+
+                    <div class="modal-body">
+
+                        <div id="packFormMessage"
+                             role="status"
+                             hidden></div>
+
+                        <div class="mb-3">
+
+                            <label for="packName" class="form-label">
+                                Package Name
+                            </label>
+
+                            <input id="packName"
+                                   class="form-control"
+                                   minlength="2"
+                                   maxlength="150"
+                                   required>
+
+                        </div>
+
+                        <div class="row g-3">
+
+                            <div class="col-md-4">
+
+                                <label for="packCredits"
+                                       class="form-label">
+                                    Credits
+                                </label>
+
+                                <input id="packCredits"
+                                       type="number"
+                                       class="form-control"
+                                       min="1"
+                                       max="2147483647"
+                                       step="1"
+                                       required>
+
+                            </div>
+
+                            <div class="col-md-4">
+
+                                <label for="packPrice"
+                                       class="form-label">
+                                    Price (EGP)
+                                </label>
+
+                                <input id="packPrice"
+                                       type="number"
+                                       class="form-control"
+                                       min="0.01"
+                                       max="99999999.99"
+                                       step="0.01"
+                                       required>
+
+                            </div>
+
+                            <div class="col-md-4">
+
+                                <label for="packValidity"
+                                       class="form-label">
+                                    Validity (Days)
+                                </label>
+
+                                <input id="packValidity"
+                                       type="number"
+                                       class="form-control"
+                                       min="1"
+                                       max="3650"
+                                       step="1"
+                                       required>
+
+                            </div>
+
+                        </div>
+
+                        <div class="mt-3">
+
+                            <label for="packDescription"
+                                   class="form-label">
+                                Description
+                            </label>
+
+                            <textarea id="packDescription"
+                                      class="form-control"
+                                      rows="4"
+                                      maxlength="16000"></textarea>
+
+                        </div>
+
+                        <div class="finance-note mt-3">
+
+                            Changes to price, credits and validity
+                            apply to future purchase requests.
+                            Existing purchases retain their original
+                            purchase details.
+
+                        </div>
+
+                    </div>
+
+                    <div class="modal-footer">
+
+                        <button type="button"
+                                class="btn btn-outline-rose"
+                                data-bs-dismiss="modal">
+                            Cancel
+                        </button>
+
+                        <button id="savePackButton"
+                                type="submit"
+                                class="btn btn-rose">
+                            Save Package
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <script src="assets/js/bootstrap.bundle.min.js"></script>
+    <script src="config.js"></script>
+    <script src="admin-common.js"></script>
+    <script src="admin-finance.js"></script>
+    <script src="admin-packs.js"></script>
+
+</body>
+</html>

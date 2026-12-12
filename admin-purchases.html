@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Manage Purchases | StudioFlow</title>
+
+    <link rel="stylesheet" href="assets/css/bootstrap.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="admin-page" data-finance-page="purchases">
+
+    <div id="financeLoading" class="container py-4">
+        Loading financial management...
+    </div>
+
+    <div id="financePortal" hidden>
+
+        <header class="admin-header">
+
+            <div class="d-flex align-items-center gap-3">
+
+                <button class="btn btn-outline-rose d-lg-none"
+                        data-bs-toggle="collapse"
+                        data-bs-target="#adminSidebar">
+                    Menu
+                </button>
+
+                <a href="admin.html" class="brand-name">
+                    StudioFlow
+                </a>
+
+                <span class="admin-header-label">
+                    Studio Management
+                </span>
+
+            </div>
+
+            <div class="admin-account">
+
+                <div>
+                    <strong id="adminHeaderName"></strong>
+                    <small>Administrator</small>
+                </div>
+
+                <div id="adminAvatar" class="admin-avatar"></div>
+
+            </div>
+
+        </header>
+
+        <div class="admin-layout">
+
+            <aside id="adminSidebar"
+                   class="admin-sidebar collapse d-lg-block">
+
+                <div id="adminNavigation"></div>
+
+            </aside>
+
+            <main class="admin-main">
+
+                <section class="admin-welcome">
+
+                    <div>
+
+                        <p class="section-label">
+                            Financial Management
+                        </p>
+
+                        <h1>Manage Purchases</h1>
+
+                        <p>
+                            Review purchase requests and maintain
+                            customer credit balances.
+                        </p>
+
+                    </div>
+
+                    <a href="admin-packs.html"
+                       class="btn btn-outline-rose">
+                        Manage Packages
+                    </a>
+
+                </section>
+
+                <div id="financeMessage"
+                     class="alert mt-4"
+                     role="status"
+                     hidden></div>
+
+                <section class="admin-kpi-grid mt-4">
+
+                    <article class="admin-kpi-card">
+
+                        <p class="admin-kpi-label">
+                            Pending Requests
+                        </p>
+
+                        <h2 id="pendingPurchases"
+                            class="admin-kpi-value">—</h2>
+
+                    </article>
+
+                    <article class="admin-kpi-card">
+
+                        <p class="admin-kpi-label">
+                            Approved Purchases
+                        </p>
+
+                        <h2 id="approvedPurchases"
+                            class="admin-kpi-value">—</h2>
+
+                    </article>
+
+                    <article class="admin-kpi-card">
+
+                        <p class="admin-kpi-label">
+                            Rejected Purchases
+                        </p>
+
+                        <h2 id="rejectedPurchases"
+                            class="admin-kpi-value">—</h2>
+
+                    </article>
+
+                    <article class="admin-kpi-card">
+
+                        <p class="admin-kpi-label">
+                            Approved Purchase Revenue
+                        </p>
+
+                        <h2 id="approvedRevenue"
+                            class="admin-kpi-value">—</h2>
+
+                    </article>
+
+                </section>
+
+                <section class="admin-panel mt-4">
+
+                    <div class="admin-panel-heading">
+
+                        <h2>Customer Purchases</h2>
+
+                        <button id="refreshFinance"
+                                class="btn btn-outline-rose">
+                            Refresh
+                        </button>
+
+                    </div>
+
+                    <div class="finance-note mb-4">
+
+                        Approve a request only after confirming payment
+                        through the studio's payment process.
+                        StudioFlow does not process online payments.
+
+                    </div>
+
+                    <div class="management-filters">
+
+                        <input id="financeSearch"
+                               class="form-control"
+                               type="search"
+                               placeholder="Search customer or package..."
+                               aria-label="Search purchases">
+
+                        <select id="financeStatus"
+                                class="form-select"
+                                aria-label="Filter by status">
+
+                            <option value="all">All statuses</option>
+                            <option value="pending">Pending</option>
+                            <option value="approved">Approved</option>
+                            <option value="rejected">Rejected</option>
+
+                        </select>
+
+                    </div>
+
+                    <p id="financeRecordCount"
+                       class="management-result-count"></p>
+
+                    <div class="table-responsive">
+
+                        <table class="table admin-table align-middle">
+
+                            <thead>
+
+                                <tr>
+                                    <th>Customer</th>
+                                    <th>Package</th>
+                                    <th>Price</th>
+                                    <th>Credits</th>
+                                    <th>Expiry</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+
+                            </thead>
+
+                            <tbody id="financeRecords"></tbody>
+
+                        </table>
+
+                    </div>
+
+                </section>
+
+            </main>
+
+        </div>
+
+    </div>
+
+    <!-- Credit adjustment modal -->
+
+    <div class="modal fade"
+         id="adjustmentModal"
+         tabindex="-1"
+         aria-labelledby="adjustmentModalTitle"
+         aria-hidden="true">
+
+        <div class="modal-dialog modal-dialog-centered">
+
+            <div class="modal-content management-modal">
+
+                <div class="modal-header">
+
+                    <h2 id="adjustmentModalTitle"
+                        class="modal-title fs-4">
+                        Adjust Credits
+                    </h2>
+
+                    <button type="button"
+                            class="btn-close"
+                            data-bs-dismiss="modal"
+                            aria-label="Close"></button>
+
+                </div>
+
+                <form id="adjustmentForm">
+
+                    <div class="modal-body">
+
+                        <div id="adjustmentMessage"
+                             role="status"
+                             hidden></div>
+
+                        <div id="adjustmentDetails"
+                             class="finance-note mb-3"></div>
+
+                        <div class="mb-3">
+
+                            <label for="adjustmentAmount"
+                                   class="form-label">
+                                Credit Adjustment
+                            </label>
+
+                            <input id="adjustmentAmount"
+                                   type="number"
+                                   class="form-control"
+                                   step="1"
+                                   min="-2147483647"
+                                   max="2147483647"
+                                   required>
+
+                            <small class="finance-muted">
+
+                                Enter a positive number to add credits
+                                or a negative number to deduct credits.
+
+                            </small>
+
+                        </div>
+
+                        <div class="mb-3">
+
+                            <label for="adjustmentReason"
+                                   class="form-label">
+                                Reason
+                            </label>
+
+                            <textarea id="adjustmentReason"
+                                      class="form-control"
+                                      maxlength="200"
+                                      rows="3"
+                                      required></textarea>
+
+                        </div>
+
+                        <div class="finance-note">
+
+                            New package balance:
+
+                            <strong id="adjustmentPreview">—</strong>
+
+                        </div>
+
+                    </div>
+
+                    <div class="modal-footer">
+
+                        <button type="button"
+                                class="btn btn-outline-rose"
+                                data-bs-dismiss="modal">
+                            Cancel
+                        </button>
+
+                        <button id="saveAdjustmentButton"
+                                type="submit"
+                                class="btn btn-rose">
+                            Confirm Adjustment
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <script src="assets/js/bootstrap.bundle.min.js"></script>
+    <script src="config.js"></script>
+    <script src="admin-common.js"></script>
+    <script src="admin-finance.js"></script>
+    <script src="admin-purchases.js"></script>
+
+</body>
+</html>

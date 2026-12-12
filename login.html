@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="Log in to your StudioFlow account.">
+
+    <title>Welcome Back | StudioFlow</title>
+
+    <link rel="stylesheet"
+          href="assets/css/bootstrap.min.css">
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body class="auth-page">
+
+    <main class="container-fluid p-0">
+
+        <div class="row g-0 auth-layout">
+
+            <!-- Studio photography -->
+
+            <div class="col-lg-6 auth-visual">
+
+                <img src="assets/images/login.jpeg"
+                     alt="StudioFlow wellness studio"
+                     class="auth-visual-image">
+
+                <div class="auth-visual-content">
+
+                    <h2>
+                        Return to your rhythm.
+                    </h2>
+
+                    <p>
+                        Every session is a moment for yourself.
+                        Continue your journey towards balance,
+                        strength and mindful movement.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- Login panel -->
+
+            <div class="col-lg-6 auth-form-panel">
+
+                <div class="auth-form-container">
+
+                    <a href="index.html"
+                       class="brand-name auth-brand">
+
+                        StudioFlow
+
+                    </a>
+
+                    <p class="section-label">
+                        Your Wellness Journey
+                    </p>
+
+                    <h1 class="auth-title">
+                        Welcome back.
+                    </h1>
+
+                    <p class="auth-subtitle">
+                        Log in to continue your StudioFlow journey.
+                    </p>
+
+
+                    <!-- Form feedback -->
+
+                    <div id="loginMessage"
+                         role="alert"
+                         aria-live="polite"
+                         hidden>
+                    </div>
+
+
+                    <!-- Login form -->
+
+                    <form id="loginForm" novalidate>
+
+
+                        <!-- Email address -->
+
+                        <div class="mb-3">
+
+                            <label for="email"
+                                   class="form-label">
+
+                                Email Address
+
+                            </label>
+
+                            <input type="email"
+                                   id="email"
+                                   name="email"
+                                   class="form-control"
+                                   placeholder="Enter your email address"
+                                   autocomplete="username"
+                                   maxlength="255"
+                                   required>
+
+                        </div>
+
+
+                        <!-- Password -->
+
+                        <div class="mb-4">
+
+                            <label for="password"
+                                   class="form-label">
+
+                                Password
+
+                            </label>
+
+                            <div class="password-wrapper">
+
+                                <input type="password"
+                                       id="password"
+                                       name="password"
+                                       class="form-control"
+                                       placeholder="Enter your password"
+                                       autocomplete="current-password"
+                                       required>
+
+                                <button type="button"
+                                        id="togglePasswordButton"
+                                        class="password-toggle"
+                                        aria-controls="password"
+                                        aria-pressed="false">
+
+                                    Show
+
+                                </button>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- Submit button -->
+
+                        <button type="submit"
+                                id="loginButton"
+                                class="btn btn-rose w-100">
+
+                            Log In
+
+                        </button>
+
+                    </form>
+
+
+                    <!-- Registration link -->
+
+                    <p class="auth-switch">
+
+                        New to StudioFlow?
+
+                        <a href="signup.html">
+                            Create an account
+                        </a>
+
+                    </p>
+
+                    <a href="index.html"
+                       class="auth-back-link">
+
+                        &larr; Back to StudioFlow
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </main>
+
+    <script src="assets/js/bootstrap.bundle.min.js"></script>
+
+    <script src="config.js"></script>
+
+    <script src="login.js"></script>
+
+</body>
+
+</html>

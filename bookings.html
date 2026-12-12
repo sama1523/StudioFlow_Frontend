@@ -1,0 +1,828 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="Manage your StudioFlow reservations and booking history.">
+
+    <title>My Bookings | StudioFlow</title>
+
+    <link rel="icon"
+          type="image/svg+xml"
+          href="assets/images/favicon.svg">
+
+    <link rel="stylesheet"
+          href="assets/css/bootstrap.min.css">
+
+    <link rel="stylesheet"
+          href="style.css">
+
+</head>
+
+<body class="customer-page">
+
+    <!-- Authentication feedback -->
+
+    <div id="portalMessage"
+         class="container py-4"
+         role="status">
+
+        Loading your reservations...
+
+    </div>
+
+
+    <!-- Protected customer portal -->
+
+    <div id="customerPortal" hidden>
+
+
+        <!-- Shared customer header -->
+
+        <header class="customer-header">
+
+            <div class="container-fluid customer-header-inner">
+
+                <div class="d-flex align-items-center gap-3">
+
+                    <button type="button"
+                            class="btn btn-outline-rose d-lg-none"
+                            data-bs-toggle="collapse"
+                            data-bs-target="#customerSidebar"
+                            aria-controls="customerSidebar"
+                            aria-expanded="false">
+
+                        Menu
+
+                    </button>
+
+                    <a href="home.html"
+                       class="brand-name">
+
+                        StudioFlow
+
+                    </a>
+
+                </div>
+
+                <div class="customer-header-actions">
+
+                    <a href="notifications.html"
+                       class="customer-notification-link">
+
+                        Notifications
+
+                        <span id="notificationBadge"
+                              class="notification-count"
+                              hidden>
+                        </span>
+
+                    </a>
+
+                    <a href="profile.html"
+                       class="customer-account-link">
+
+                        <span id="customerHeaderName">
+                        </span>
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <div class="customer-layout">
+
+
+            <!-- Shared customer navigation -->
+
+            <aside id="customerSidebar"
+                   class="customer-sidebar collapse d-lg-block">
+
+                <div id="customerNavigation">
+                </div>
+
+            </aside>
+
+
+            <!-- Main content -->
+
+            <main class="customer-main">
+
+
+                <!-- 1. Booking introduction -->
+
+                <section class="bookings-banner">
+
+                    <div class="bookings-banner-content">
+
+                        <p class="section-label">
+
+                            Your Time, Your Practice
+
+                        </p>
+
+                        <h1>
+
+                            My Bookings.
+
+                        </h1>
+
+                        <p>
+
+                            Make space for yourself. Manage your upcoming
+                            sessions and revisit your wellness journey.
+
+                        </p>
+
+                        <a href="schedule.html"
+                           class="btn btn-rose">
+
+                            Book Another Class
+
+                        </a>
+
+                    </div>
+
+                    <img src="assets/images/studio detailes.jpeg"
+                         alt="StudioFlow wellness studio"
+                         class="bookings-banner-image">
+
+                </section>
+
+
+                <!-- 2. Reservation overview -->
+
+                <section class="dashboard-section">
+
+                    <div class="dashboard-section-header">
+
+                        <div>
+
+                            <p class="section-label">
+
+                                Your Practice at a Glance
+
+                            </p>
+
+                            <h2 class="dashboard-heading">
+
+                                Reservation Overview
+
+                            </h2>
+
+                        </div>
+
+                    </div>
+
+                    <div class="row g-3">
+
+                        <!-- Upcoming reservations -->
+
+                        <div class="col-6 col-xl-3">
+
+                            <article class="dashboard-card booking-metric">
+
+                                <span class="metric-label">
+
+                                    Upcoming Sessions
+
+                                </span>
+
+                                <strong id="upcomingBookingCount"
+                                        class="metric-value">
+
+                                    &mdash;
+
+                                </strong>
+
+                                <span class="dashboard-muted">
+
+                                    Your next moments of movement
+
+                                </span>
+
+                            </article>
+
+                        </div>
+
+
+                        <!-- Attended sessions -->
+
+                        <div class="col-6 col-xl-3">
+
+                            <article class="dashboard-card booking-metric">
+
+                                <span class="metric-label">
+
+                                    Sessions Attended
+
+                                </span>
+
+                                <strong id="attendedBookingCount"
+                                        class="metric-value">
+
+                                    &mdash;
+
+                                </strong>
+
+                                <span class="dashboard-muted">
+
+                                    Showing up for yourself
+
+                                </span>
+
+                            </article>
+
+                        </div>
+
+
+                        <!-- Cancelled bookings -->
+
+                        <div class="col-6 col-xl-3">
+
+                            <article class="dashboard-card booking-metric">
+
+                                <span class="metric-label">
+
+                                    Cancelled Bookings
+
+                                </span>
+
+                                <strong id="cancelledBookingCount"
+                                        class="metric-value">
+
+                                    &mdash;
+
+                                </strong>
+
+                                <span class="dashboard-muted">
+
+                                    Changes to your schedule
+
+                                </span>
+
+                            </article>
+
+                        </div>
+
+
+                        <!-- Available credits -->
+
+                        <div class="col-6 col-xl-3">
+
+                            <article class="dashboard-card booking-metric">
+
+                                <span class="metric-label">
+
+                                    Available Credits
+
+                                </span>
+
+                                <strong id="bookingWalletCredits"
+                                        class="metric-value">
+
+                                    &mdash;
+
+                                </strong>
+
+                                <a href="wallet.html"
+                                   class="booking-metric-link">
+
+                                    View Credit Wallet
+
+                                </a>
+
+                            </article>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+                <!-- 3. Booking feedback -->
+
+                <div id="bookingsMessage"
+                     class="mt-4"
+                     role="status"
+                     aria-live="polite"
+                     hidden>
+                </div>
+
+
+                <!-- 4. Upcoming reservations -->
+
+                <section class="dashboard-section">
+
+                    <div class="dashboard-section-header">
+
+                        <div>
+
+                            <p class="section-label">
+
+                                Looking Forward
+
+                            </p>
+
+                            <h2 class="dashboard-heading">
+
+                                Upcoming Reservations
+
+                            </h2>
+
+                            <p class="dashboard-muted">
+
+                                View and manage your confirmed sessions.
+
+                            </p>
+
+                        </div>
+
+                        <span id="upcomingResultCount"
+                              class="schedule-result-count"
+                              aria-live="polite">
+
+                            Loading reservations...
+
+                        </span>
+
+                    </div>
+
+                    <div id="upcomingBookingsContainer"
+                         class="row g-4"
+                         aria-live="polite">
+
+                        <div class="col-12">
+
+                            <p class="dashboard-muted">
+
+                                Retrieving your upcoming reservations...
+
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+                <!-- 5. Booking history -->
+
+                <section class="dashboard-section">
+
+                    <div class="dashboard-section-header">
+
+                        <div>
+
+                            <p class="section-label">
+
+                                Every Step Counts
+
+                            </p>
+
+                            <h2 class="dashboard-heading">
+
+                                Booking History
+
+                            </h2>
+
+                            <p class="dashboard-muted">
+
+                                Explore your previous reservations
+                                and their current statuses.
+
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- History filters -->
+
+                    <article class="dashboard-card mb-4">
+
+                        <form id="bookingHistoryFilterForm">
+
+                            <div class="row g-3 align-items-end">
+
+                                <!-- Booking status -->
+
+                                <div class="col-md-4">
+
+                                    <label for="bookingStatusFilter"
+                                           class="form-label">
+
+                                        Booking Status
+
+                                    </label>
+
+                                    <select id="bookingStatusFilter"
+                                            class="form-select">
+
+                                        <option value="">
+
+                                            All Statuses
+
+                                        </option>
+
+                                        <option value="confirmed">
+
+                                            Confirmed
+
+                                        </option>
+
+                                        <option value="attended">
+
+                                            Attended
+
+                                        </option>
+
+                                        <option value="cancelled">
+
+                                            Cancelled
+
+                                        </option>
+
+                                        <option value="no_show">
+
+                                            No-show
+
+                                        </option>
+
+                                    </select>
+
+                                </div>
+
+
+                                <!-- Class category -->
+
+                                <div class="col-md-4">
+
+                                    <label for="bookingCategoryFilter"
+                                           class="form-label">
+
+                                        Category
+
+                                    </label>
+
+                                    <select id="bookingCategoryFilter"
+                                            class="form-select">
+
+                                        <option value="">
+
+                                            All Categories
+
+                                        </option>
+
+                                        <option value="pilates">
+
+                                            Pilates
+
+                                        </option>
+
+                                        <option value="yoga">
+
+                                            Yoga
+
+                                        </option>
+
+                                    </select>
+
+                                </div>
+
+
+                                <!-- Reset filters -->
+
+                                <div class="col-md-4">
+
+                                    <button type="reset"
+                                            class="btn btn-outline-rose w-100">
+
+                                        Reset Filters
+
+                                    </button>
+
+                                </div>
+
+                            </div>
+
+                        </form>
+
+                    </article>
+
+
+                    <!-- History result count -->
+
+                    <p id="historyResultCount"
+                       class="schedule-result-count mb-3"
+                       aria-live="polite">
+
+                        Loading booking history...
+
+                    </p>
+
+
+                    <!-- Dynamic history records -->
+
+                    <div id="bookingHistoryContainer"
+                         class="booking-history-list"
+                         aria-live="polite">
+
+                        <p class="dashboard-muted">
+
+                            Retrieving your booking history...
+
+                        </p>
+
+                    </div>
+
+                </section>
+
+
+                <!-- 6. Cancellation policies -->
+
+                <section class="dashboard-section">
+
+                    <article class="dashboard-card">
+
+                        <p class="section-label">
+
+                            Flexibility With Understanding
+
+                        </p>
+
+                        <h2 class="dashboard-heading">
+
+                            Cancellation and Refund Policy
+
+                        </h2>
+
+                        <div id="cancellationPolicyContainer"
+                             aria-live="polite">
+
+                            <p class="dashboard-muted">
+
+                                Loading the current studio policy...
+
+                            </p>
+
+                        </div>
+
+                    </article>
+
+                </section>
+
+
+                <!-- Footer -->
+
+                <footer class="customer-footer">
+
+                    <span>
+
+                        StudioFlow &copy; 2026
+
+                    </span>
+
+                    <span>
+
+                        Move with intention. Live in balance.
+
+                    </span>
+
+                </footer>
+
+            </main>
+
+        </div>
+
+    </div>
+
+
+    <!-- 7. Cancellation confirmation modal -->
+
+    <div class="modal fade"
+         id="cancellationModal"
+         tabindex="-1"
+         aria-labelledby="cancellationModalTitle"
+         aria-hidden="true">
+
+        <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+
+            <div class="modal-content studio-modal">
+
+                <div class="modal-header">
+
+                    <h2 id="cancellationModalTitle"
+                        class="modal-title">
+
+                        Cancel Your Reservation
+
+                    </h2>
+
+                    <button type="button"
+                            class="btn-close"
+                            data-bs-dismiss="modal"
+                            aria-label="Close">
+                    </button>
+
+                </div>
+
+
+                <div class="modal-body">
+
+                    <p class="dashboard-muted">
+
+                        Please review your reservation and the applicable
+                        refund policy before cancelling.
+
+                    </p>
+
+
+                    <!-- Selected booking details -->
+
+                    <div id="cancellationBookingDetails"
+                         class="reservation-summary">
+                    </div>
+
+
+                    <!-- Refund eligibility -->
+
+                    <div id="cancellationRefundNotice"
+                         class="cancellation-refund-notice">
+                    </div>
+
+
+                    <!-- Credit refund summary -->
+
+                    <div class="reservation-credit-summary">
+
+                        <div>
+
+                            <span>
+
+                                Credits used
+
+                            </span>
+
+                            <strong id="cancellationCreditsUsed">
+
+                                &mdash;
+
+                            </strong>
+
+                        </div>
+
+                        <div>
+
+                            <span>
+
+                                Expected refund
+
+                            </span>
+
+                            <strong id="cancellationRefundCredits">
+
+                                &mdash;
+
+                            </strong>
+
+                        </div>
+
+                        <div>
+
+                            <span>
+
+                                Current available credits
+
+                            </span>
+
+                            <strong id="cancellationCurrentCredits">
+
+                                &mdash;
+
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- Cancellation reason -->
+
+                    <div class="mt-3">
+
+                        <label for="cancellationReason"
+                               class="form-label">
+
+                            Cancellation Reason
+
+                        </label>
+                        
+                    <textarea id="cancellationReason"
+                                class="form-control"
+                                rows="3"
+                                maxlength="255"
+                                required
+                                placeholder="Tell us why you are cancelling your reservation."></textarea>   
+
+                        <div class="form-text">
+
+                            Your reason helps the studio understand
+                            changes to customer reservations.
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- Current cancellation policy -->
+
+                    <div id="cancellationPolicyNotice"
+                         class="reservation-policy mt-3">
+                    </div>
+
+
+                    <!-- Policy acknowledgement -->
+
+                    <div class="form-check mt-3">
+
+                        <input type="checkbox"
+                               id="cancellationPolicyAgreement"
+                               class="form-check-input">
+
+                        <label for="cancellationPolicyAgreement"
+                               class="form-check-label">
+
+                            I understand the cancellation policy
+                            and the applicable credit refund rules.
+
+                        </label>
+
+                    </div>
+
+
+                    <!-- Cancellation response feedback -->
+
+                    <div id="cancellationModalMessage"
+                         role="alert"
+                         class="mt-3"
+                         hidden>
+                    </div>
+
+                </div>
+
+
+                <div class="modal-footer">
+
+                    <button type="button"
+                            class="btn btn-outline-rose"
+                            data-bs-dismiss="modal">
+
+                        Keep My Booking
+
+                    </button>
+
+                    <button type="button"
+                            id="confirmCancellationButton"
+                            class="btn btn-danger"
+                            disabled>
+
+                        Confirm Cancellation
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- Local JavaScript -->
+
+    <script src="assets/js/bootstrap.bundle.min.js"></script>
+
+    <script src="config.js"></script>
+
+    <script src="customer.js"></script>
+
+    <script src="bookings.js"></script>
+
+</body>
+
+</html>
