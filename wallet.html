@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Class Packs | StudioFlow</title>
+
+    <link rel="icon" type="image/svg+xml"
+          href="assets/images/favicon.svg">
+
+    <link rel="stylesheet" href="assets/css/bootstrap.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="customer-page">
+
+    <div id="portalMessage" class="container py-4" role="status">
+        Loading your credit wallet...
+    </div>
+
+    <div id="customerPortal" hidden>
+
+        <header class="customer-header">
+
+            <div class="container-fluid customer-header-inner">
+
+                <div class="d-flex align-items-center gap-3">
+
+                    <button type="button"
+                            class="btn btn-outline-rose d-lg-none"
+                            data-bs-toggle="collapse"
+                            data-bs-target="#customerSidebar"
+                            aria-controls="customerSidebar"
+                            aria-expanded="false">
+                        Menu
+                    </button>
+
+                    <a href="home.html" class="brand-name">
+                        StudioFlow
+                    </a>
+
+                </div>
+
+                <div class="customer-header-actions">
+
+                    <a href="notifications.html"
+                       class="customer-notification-link">
+
+                        Notifications
+
+                        <span id="notificationBadge"
+                              class="notification-count"
+                              hidden></span>
+
+                    </a>
+
+                    <a href="profile.html"
+                       class="customer-account-link">
+
+                        <span id="customerHeaderName"></span>
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </header>
+
+        <div class="customer-layout">
+
+            <aside id="customerSidebar"
+                   class="customer-sidebar collapse d-lg-block">
+
+                <div id="customerNavigation"></div>
+
+            </aside>
+
+            <main class="customer-main">
+
+                <!-- 1. Welcome banner -->
+
+                <section class="bookings-banner">
+
+                    <div class="bookings-banner-content">
+
+                        <p class="section-label">
+                            Invest In Yourself
+                        </p>
+
+                        <h1>My Class Packs.</h1>
+
+                        <p>
+                            Make movement part of your routine.
+                            Manage your credits and choose a package
+                            that fits your wellness journey.
+                        </p>
+
+                        <a href="#availablePackages"
+                           class="btn btn-rose">
+                            Explore Class Packs
+                        </a>
+
+                    </div>
+
+                    <img src="assets/images/group session.jpeg"
+                         class="bookings-banner-image"
+                         alt="StudioFlow group wellness session">
+
+                </section>
+
+                <div id="walletMessage"
+                     class="alert mt-4"
+                     role="status"
+                     hidden></div>
+
+                <!-- 2. Wallet overview -->
+
+                <section class="row g-3 mt-3">
+
+                    <div class="col-6 col-xl-3">
+
+                        <div class="wallet-balance-card">
+
+                            <span>Available Credits</span>
+
+                            <strong id="walletAvailableCredits">
+                                —
+                            </strong>
+
+                            <a href="schedule.html">
+                                Book a Session
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                    <div class="col-6 col-xl-3">
+
+                        <div class="dashboard-card booking-metric">
+
+                            <span class="metric-label">
+                                Active Packs
+                            </span>
+
+                            <strong id="walletActivePacks"
+                                    class="metric-value">—</strong>
+
+                            <span class="dashboard-muted">
+                                Ready to use
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                    <div class="col-6 col-xl-3">
+
+                        <div class="dashboard-card booking-metric">
+
+                            <span class="metric-label">
+                                Pending Requests
+                            </span>
+
+                            <strong id="walletPendingCount"
+                                    class="metric-value">—</strong>
+
+                            <span class="dashboard-muted">
+                                Awaiting approval
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                    <div class="col-6 col-xl-3">
+
+                        <div class="dashboard-card booking-metric">
+
+                            <span class="metric-label">
+                                Next Expiration
+                            </span>
+
+                            <strong id="walletNextExpiry"
+                                    class="wallet-expiry-value">
+                                —
+                            </strong>
+
+                            <span class="dashboard-muted">
+                                Available credit packs
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+                <!-- 3. Owned class packs -->
+
+                <section class="mt-5">
+
+                    <div class="d-flex justify-content-between
+                                align-items-center flex-wrap gap-3 mb-4">
+
+                        <div>
+
+                            <p class="section-label">
+                                Your Movement Balance
+                            </p>
+
+                            <h2 class="section-title">
+                                My Credit Packs
+                            </h2>
+
+                        </div>
+
+                        <button id="refreshWalletButton"
+                                type="button"
+                                class="btn btn-outline-rose">
+                            Refresh Wallet
+                        </button>
+
+                    </div>
+
+                    <div id="ownedPacksContainer"
+                         class="row g-4">
+                        Loading your packs...
+                    </div>
+
+                </section>
+
+                <!-- 4. Available packages -->
+
+                <section id="availablePackages" class="mt-5">
+
+                    <p class="section-label">
+                        Find Your Flow
+                    </p>
+
+                    <h2 class="section-title">
+                        Choose Your Class Pack
+                    </h2>
+
+                    <p class="section-description">
+                        Purchase requests are reviewed by the studio.
+                        Credits become available after approval.
+                    </p>
+
+                    <div id="availablePacksContainer"
+                         class="row g-4 mt-2">
+                        Loading available packages...
+                    </div>
+
+                </section>
+
+                <!-- 5. Purchase history -->
+
+                <section class="mt-5">
+
+                    <p class="section-label">
+                        Your Package Requests
+                    </p>
+
+                    <h2 class="section-title">
+                        Purchase History
+                    </h2>
+
+                    <div class="dashboard-card mt-4">
+
+                        <label for="purchaseStatusFilter"
+                               class="form-label">
+                            Filter by Status
+                        </label>
+
+                        <select id="purchaseStatusFilter"
+                                class="form-select mb-3">
+
+                            <option value="">All Statuses</option>
+                            <option value="pending">Pending</option>
+                            <option value="approved">Approved</option>
+                            <option value="rejected">Rejected</option>
+
+                        </select>
+
+                        <p id="purchaseResultCount"
+                           class="dashboard-muted"></p>
+
+                        <div class="table-responsive">
+
+                            <table class="table studio-table align-middle">
+
+                                <thead>
+                                    <tr>
+                                        <th>Reference</th>
+                                        <th>Package</th>
+                                        <th>Price</th>
+                                        <th>Requested</th>
+                                        <th>Expires</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+
+                                <tbody id="purchaseHistoryBody"></tbody>
+
+                            </table>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+                <!-- 6. Credit transactions -->
+
+                <section class="mt-5">
+
+                    <p class="section-label">
+                        Every Credit Accounted For
+                    </p>
+
+                    <h2 class="section-title">
+                        Credit Transaction History
+                    </h2>
+
+                    <div class="dashboard-card mt-4">
+
+                        <label for="transactionTypeFilter"
+                               class="form-label">
+                            Transaction Type
+                        </label>
+
+                        <select id="transactionTypeFilter"
+                                class="form-select mb-3">
+
+                            <option value="">All Transactions</option>
+                            <option value="allocation">Allocation</option>
+                            <option value="deduction">Deduction</option>
+                            <option value="refund">Refund</option>
+                            <option value="adjustment">Adjustment</option>
+
+                        </select>
+
+                        <p id="transactionResultCount"
+                           class="dashboard-muted"></p>
+
+                        <div class="table-responsive">
+
+                            <table class="table studio-table align-middle">
+
+                                <thead>
+                                    <tr>
+                                        <th>Date</th>
+                                        <th>Package</th>
+                                        <th>Type</th>
+                                        <th>Description</th>
+                                        <th>Booking</th>
+                                        <th>Credits</th>
+                                        <th>Pack Balance</th>
+                                    </tr>
+                                </thead>
+
+                                <tbody id="transactionHistoryBody"></tbody>
+
+                            </table>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+                <!-- 7. Credit information -->
+
+                <section class="dashboard-card mt-5">
+
+                    <h2 class="dashboard-heading">
+                        Understanding Your Credits
+                    </h2>
+
+                    <div class="waitlist-policy-note mt-3">
+
+                        <p>
+                            Credits are allocated after administrator
+                            approval of your purchase request.
+                        </p>
+
+                        <p>
+                            Credits are deducted when a reservation
+                            is successfully created.
+                        </p>
+
+                        <p>
+                            Eligible cancellations return credits
+                            to their original class packs.
+                        </p>
+
+                        <p>
+                            Expired credits cannot be used to book
+                            new sessions.
+                        </p>
+
+                        <p>
+                            Joining a waitlist does not deduct credits.
+                            Credits are required when promotion creates
+                            a confirmed booking.
+                        </p>
+
+                    </div>
+
+                </section>
+
+            </main>
+
+        </div>
+
+    </div>
+
+    <!-- 8. Purchase confirmation modal -->
+
+    <div class="modal fade studio-modal"
+         id="purchaseModal"
+         tabindex="-1"
+         aria-labelledby="purchaseModalTitle"
+         aria-hidden="true">
+
+        <div class="modal-dialog modal-dialog-centered
+                    modal-dialog-scrollable">
+
+            <div class="modal-content">
+
+                <div class="modal-header">
+
+                    <h2 class="modal-title fs-5"
+                        id="purchaseModalTitle">
+                        Confirm Your Class Pack
+                    </h2>
+
+                    <button type="button"
+                            class="btn-close"
+                            data-bs-dismiss="modal"
+                            aria-label="Close"></button>
+
+                </div>
+
+                <div class="modal-body">
+
+                    <div id="purchasePackDetails"
+                         class="reservation-summary"></div>
+
+                    <div class="waitlist-policy-note my-3">
+
+                        This submits a purchase request.
+                        It does not process an online payment.
+
+                        Your credits will become available
+                        after administrator approval.
+
+                    </div>
+
+                    <div class="form-check mt-3">
+
+                        <input type="checkbox"
+                               class="form-check-input"
+                               id="purchaseAgreement">
+
+                        <label class="form-check-label"
+                               for="purchaseAgreement">
+
+                            I understand the package price,
+                            validity and approval process.
+
+                        </label>
+
+                    </div>
+
+                    <div id="purchaseModalMessage"
+                         class="alert mt-3"
+                         role="status"
+                         hidden></div>
+
+                </div>
+
+                <div class="modal-footer">
+
+                    <button type="button"
+                            class="btn btn-outline-rose"
+                            data-bs-dismiss="modal">
+                        Cancel
+                    </button>
+
+                    <button type="button"
+                            id="confirmPurchaseButton"
+                            class="btn btn-rose"
+                            disabled>
+                        Submit Purchase Request
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <script src="assets/js/bootstrap.bundle.min.js"></script>
+    <script src="config.js"></script>
+    <script src="customer.js"></script>
+    <script src="wallet.js"></script>
+
+</body>
+</html>

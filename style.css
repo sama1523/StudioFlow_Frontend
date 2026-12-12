@@ -3195,3 +3195,236 @@ img {
         margin: 0;
     }
 }
+
+/* ========================================
+   23. Customer Credit Wallet
+   ======================================== */
+
+/* 23.1 Wallet balance */
+
+.wallet-balance-card {
+    background: var(--deep-rose);
+    color: var(--white);
+    border-radius: var(--radius);
+    padding: 24px;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    box-shadow: var(--shadow);
+}
+
+.wallet-balance-card strong {
+    font-family: var(--heading-font);
+    font-size: 3.2rem;
+    line-height: 1.1;
+}
+
+.wallet-balance-card a {
+    color: var(--white);
+    font-size: 0.85rem;
+    text-decoration: underline;
+}
+
+.wallet-expiry-value {
+    font-family: var(--heading-font);
+    color: var(--deep-rose);
+    font-size: 1.5rem;
+}
+
+/* 23.2 Owned packages */
+
+.wallet-pack-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 26px;
+    height: 100%;
+    box-shadow: var(--shadow);
+}
+
+.wallet-pack-title {
+    font-family: var(--heading-font);
+    color: var(--dark-brown);
+    font-size: 1.6rem;
+}
+
+.wallet-pack-balance {
+    font-family: var(--heading-font);
+    color: var(--deep-rose);
+    font-size: 2.8rem;
+}
+
+.wallet-credit-track {
+    background: var(--powder-pink);
+    height: 12px;
+    border-radius: 20px;
+    overflow: hidden;
+    margin: 14px 0;
+}
+
+.wallet-credit-fill {
+    height: 100%;
+    background: var(--rosewood);
+    border-radius: 20px;
+    transition: width var(--transition);
+}
+
+.wallet-pack-details {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+}
+
+.wallet-pack-details span {
+    display: block;
+    font-size: 0.8rem;
+    color: var(--muted-text);
+    margin-bottom: 5px;
+}
+
+.wallet-pack-details strong {
+    font-size: 0.9rem;
+    color: var(--dark-brown);
+}
+
+/* 23.3 Available packages */
+
+.wallet-offer-card {
+    background: var(--ivory);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 30px;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    box-shadow: var(--shadow);
+}
+
+.wallet-offer-card.featured {
+    background: var(--powder-pink);
+    border-color: var(--rose);
+}
+
+.wallet-offer-credits {
+    font-family: var(--heading-font);
+    font-size: 3.5rem;
+    color: var(--deep-rose);
+    line-height: 1.2;
+}
+
+.wallet-offer-price {
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--dark-brown);
+    margin: 16px 0;
+}
+
+.wallet-offer-description {
+    color: var(--muted-text);
+    font-size: 0.9rem;
+    line-height: 1.8;
+    flex-grow: 1;
+}
+
+.wallet-offer-card .btn {
+    width: 100%;
+    margin-top: 20px;
+}
+
+/* 23.4 Status badges */
+
+.wallet-status-approved,
+.wallet-status-active {
+    background: #E7F0E9;
+    color: var(--success);
+}
+
+.wallet-status-pending {
+    background: #F5EBD9;
+    color: var(--warning);
+}
+
+.wallet-status-rejected,
+.wallet-status-expired {
+    background: #F8E5E8;
+    color: var(--danger);
+}
+
+.wallet-status-depleted,
+.wallet-status-unknown {
+    background: var(--sand);
+    color: var(--muted-text);
+}
+
+/* 23.5 Transaction history */
+
+.wallet-credit-positive {
+    color: var(--success);
+    font-weight: 700;
+}
+
+.wallet-credit-negative {
+    color: var(--danger);
+    font-weight: 700;
+}
+
+.wallet-transaction-description {
+    min-width: 200px;
+    font-size: 0.85rem;
+}
+
+#transactionHistoryBody td,
+#purchaseHistoryBody td {
+    font-size: 0.85rem;
+}
+
+#availablePackages {
+    scroll-margin-top: 100px;
+}
+
+#walletMessage[hidden],
+#purchaseModalMessage[hidden] {
+    display: none !important;
+}
+
+/* 23.6 Mobile layout */
+
+@media (max-width: 575.98px) {
+
+    .wallet-pack-card,
+    .wallet-offer-card,
+    .wallet-balance-card {
+        padding: 20px;
+    }
+
+    .wallet-balance-card strong {
+        font-size: 2.5rem;
+    }
+
+    .wallet-offer-credits {
+        font-size: 2.8rem;
+    }
+
+    .wallet-expiry-value {
+        font-size: 1.15rem;
+    }
+
+    #purchaseModal .modal-footer {
+        flex-direction: column;
+    }
+
+    #purchaseModal .modal-footer .btn {
+        width: 100%;
+        margin: 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .wallet-credit-fill {
+        transition: none;
+    }
+}
