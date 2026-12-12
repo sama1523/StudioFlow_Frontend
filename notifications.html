@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Notifications | StudioFlow</title>
+
+    <link rel="stylesheet" href="assets/css/bootstrap.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="customer-page">
+
+    <div id="portalMessage" class="container py-4" role="status">
+        Loading your notifications...
+    </div>
+
+    <div id="customerPortal" hidden>
+
+        <header class="customer-header">
+
+            <div class="container-fluid customer-header-inner">
+
+                <div class="d-flex align-items-center gap-3">
+
+                    <button type="button"
+                            class="btn btn-outline-rose d-lg-none"
+                            data-bs-toggle="collapse"
+                            data-bs-target="#customerSidebar"
+                            aria-controls="customerSidebar"
+                            aria-expanded="false">
+                        Menu
+                    </button>
+
+                    <a href="home.html" class="brand-name">
+                        StudioFlow
+                    </a>
+
+                </div>
+
+                <div class="customer-header-actions">
+
+                    <a href="notifications.html"
+                       class="customer-notification-link">
+
+                        Notifications
+
+                        <span id="notificationBadge"
+                              class="notification-count"
+                              hidden></span>
+
+                    </a>
+
+                    <a href="profile.html"
+                       class="customer-account-link">
+
+                        <span id="customerHeaderName"></span>
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </header>
+
+        <div class="customer-layout">
+
+            <aside id="customerSidebar"
+                   class="customer-sidebar collapse d-lg-block">
+
+                <div id="customerNavigation"></div>
+
+            </aside>
+
+            <main class="customer-main">
+
+                <!-- 1. Welcome banner -->
+
+                <section class="bookings-banner">
+
+                    <div class="bookings-banner-content">
+
+                        <p class="section-label">
+                            Stay Connected
+                        </p>
+
+                        <h1>Your Studio Updates.</h1>
+
+                        <p>
+                            Keep track of your reservations,
+                            class pack approvals, waitlist updates
+                            and everything happening in your
+                            wellness journey.
+                        </p>
+
+                    </div>
+
+                    <img src="assets/images/studio detailes.jpeg"
+                         class="bookings-banner-image"
+                         alt="StudioFlow wellness studio">
+
+                </section>
+
+                <div id="notificationsMessage"
+                     class="alert mt-4"
+                     role="status"
+                     hidden></div>
+
+                <!-- 2. Notification overview -->
+
+                <section class="row g-3 mt-3">
+
+                    <div class="col-md-4">
+
+                        <div class="dashboard-card booking-metric">
+
+                            <span class="metric-label">
+                                Total Notifications
+                            </span>
+
+                            <strong id="totalNotifications"
+                                    class="metric-value">—</strong>
+
+                        </div>
+
+                    </div>
+
+                    <div class="col-md-4">
+
+                        <div class="dashboard-card booking-metric">
+
+                            <span class="metric-label">
+                                Unread Updates
+                            </span>
+
+                            <strong id="unreadNotifications"
+                                    class="metric-value">—</strong>
+
+                        </div>
+
+                    </div>
+
+                    <div class="col-md-4">
+
+                        <div class="dashboard-card booking-metric">
+
+                            <span class="metric-label">
+                                Read Notifications
+                            </span>
+
+                            <strong id="readNotifications"
+                                    class="metric-value">—</strong>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+                <!-- 3. Notification inbox -->
+
+                <section class="mt-5">
+
+                    <div class="d-flex justify-content-between
+                                align-items-center flex-wrap gap-3">
+
+                        <div>
+
+                            <p class="section-label">
+                                Your Personal Inbox
+                            </p>
+
+                            <h2 class="section-title">
+                                Notifications
+                            </h2>
+
+                        </div>
+
+                        <div class="d-flex flex-wrap gap-2">
+
+                            <button id="refreshNotificationsButton"
+                                    class="btn btn-outline-rose"
+                                    type="button">
+                                Refresh
+                            </button>
+
+                            <button id="markAllReadButton"
+                                    class="btn btn-rose"
+                                    type="button"
+                                    disabled>
+                                Mark All as Read
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                    <!-- 4. Filters -->
+
+                    <div class="notification-toolbar mt-4">
+
+                        <div class="notification-tabs"
+                             role="group"
+                             aria-label="Filter notifications">
+
+                            <button id="allNotificationsTab"
+                                    class="notification-tab active"
+                                    type="button"
+                                    aria-pressed="true">
+                                All Updates
+                            </button>
+
+                            <button id="unreadNotificationsTab"
+                                    class="notification-tab"
+                                    type="button"
+                                    aria-pressed="false">
+                                Unread
+                            </button>
+
+                        </div>
+
+                        <div>
+
+                            <label for="notificationPageSize"
+                                   class="form-label">
+                                Results per page
+                            </label>
+
+                            <select id="notificationPageSize"
+                                    class="form-select">
+
+                                <option value="5">5</option>
+                                <option value="10" selected>10</option>
+                                <option value="20">20</option>
+
+                            </select>
+
+                        </div>
+
+                    </div>
+
+                    <p id="notificationResultCount"
+                       class="dashboard-muted mt-3"></p>
+
+                    <!-- 5. Notification records -->
+
+                    <div id="notificationList"
+                         class="notification-list"
+                         aria-busy="true">
+
+                        Loading notifications...
+
+                    </div>
+
+                    <!-- 6. Pagination -->
+
+                    <div id="notificationPagination"
+                         class="notification-pagination mt-4"
+                         hidden>
+
+                        <button id="previousNotificationPage"
+                                class="btn btn-outline-rose"
+                                type="button">
+                            Previous
+                        </button>
+
+                        <span id="notificationPageIndicator">
+                            Page 1
+                        </span>
+
+                        <button id="nextNotificationPage"
+                                class="btn btn-outline-rose"
+                                type="button">
+                            Next
+                        </button>
+
+                    </div>
+
+                </section>
+
+                <!-- 7. Information -->
+
+                <section class="progress-information mt-5">
+
+                    <h2 class="dashboard-heading">
+                        Never Miss an Update
+                    </h2>
+
+                    <p>
+                        Your notifications include booking confirmations,
+                        cancellations, waitlist promotions, class pack
+                        decisions and credit adjustments.
+                    </p>
+
+                    <p class="mb-0">
+                        Notifications are stored in your personal inbox.
+                        Marking an update as read does not delete it.
+                        Refresh this page to retrieve the latest updates.
+                    </p>
+
+                </section>
+
+            </main>
+
+        </div>
+
+    </div>
+
+    <script src="assets/js/bootstrap.bundle.min.js"></script>
+    <script src="config.js"></script>
+    <script src="customer.js"></script>
+    <script src="notifications.js"></script>
+
+</body>
+</html>

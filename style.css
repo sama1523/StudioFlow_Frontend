@@ -3428,3 +3428,484 @@ img {
         transition: none;
     }
 }
+
+/* ========================================
+   24. Customer Progress and Flow Meter
+   ======================================== */
+
+/* 24.1 Weekly progress layout */
+
+.progress-feature {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap: 24px;
+}
+
+.progress-meter-panel,
+.progress-goal-panel {
+    padding: 32px;
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+}
+
+.progress-meter-panel {
+    background: var(--powder-pink);
+}
+
+.progress-goal-panel {
+    background: var(--white);
+}
+
+.progress-goal-panel p {
+    color: var(--muted-text);
+    line-height: 1.7;
+}
+
+/* 24.2 Flow Meter battery */
+
+.progress-battery {
+    position: relative;
+    height: 100px;
+    margin: 30px 14px 20px 0;
+    background: var(--ivory);
+    border: 3px solid var(--rosewood);
+    border-radius: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    isolation: isolate;
+}
+
+.progress-battery::after {
+    content: "";
+    position: absolute;
+    right: -13px;
+    top: 30%;
+    width: 10px;
+    height: 40%;
+    background: var(--rosewood);
+    border-radius: 0 5px 5px 0;
+}
+
+.progress-battery-fill {
+    position: absolute;
+    inset: 5px auto 5px 5px;
+    width: 0;
+    max-width: calc(100% - 10px);
+    background: linear-gradient(
+        90deg,
+        var(--rose),
+        #C68C98
+    );
+    border-radius: 10px;
+    transition: width 0.6s ease;
+    z-index: -1;
+}
+
+.progress-battery strong {
+    font-family: var(--heading-font);
+    font-size: 2.8rem;
+    color: var(--dark-brown);
+}
+
+.progress-battery.goal-achieved .progress-battery-fill {
+    background: #A9C7AF;
+}
+
+#progressAttendance {
+    font-family: var(--heading-font);
+    color: var(--deep-rose);
+    font-size: 1.4rem;
+}
+
+/* 24.3 Remaining sessions */
+
+.progress-remaining {
+    padding: 20px;
+    background: var(--ivory);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.progress-remaining strong {
+    font-family: var(--heading-font);
+    font-size: 2.5rem;
+    color: var(--deep-rose);
+}
+
+.progress-remaining span {
+    color: var(--muted-text);
+    font-size: 0.9rem;
+}
+
+/* 24.4 Weekly activity cards */
+
+.progress-activity-card {
+    display: grid;
+    grid-template-columns: 45% 55%;
+    overflow: hidden;
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    background: var(--white);
+    box-shadow: var(--shadow);
+    height: 100%;
+}
+
+.progress-activity-card img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+}
+
+.progress-activity-content {
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.progress-activity-content h3 {
+    font-family: var(--heading-font);
+    color: var(--dark-brown);
+}
+
+.progress-activity-content strong {
+    font-family: var(--heading-font);
+    color: var(--deep-rose);
+    font-size: 3rem;
+}
+
+.progress-activity-content p {
+    font-size: 0.85rem;
+    color: var(--muted-text);
+    margin-bottom: 0;
+}
+
+/* 24.5 Attendance history */
+
+.progress-attended {
+    background: #E7F0E9;
+    color: var(--success);
+}
+
+.progress-no-show {
+    background: #F8E5E8;
+    color: var(--danger);
+}
+
+.progress-attendance-status {
+    display: inline-block;
+    border-radius: 20px;
+    padding: 6px 12px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+/* 24.6 Progress information */
+
+.progress-information {
+    background: var(--sand);
+    border-radius: var(--radius);
+    padding: 30px;
+}
+
+.progress-information p {
+    color: var(--dark-brown);
+    font-size: 0.9rem;
+    line-height: 1.8;
+}
+
+#progressMessage[hidden] {
+    display: none !important;
+}
+
+/* 24.7 Responsive layout */
+
+@media (max-width: 991.98px) {
+
+    .progress-feature {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+@media (max-width: 575.98px) {
+
+    .progress-meter-panel,
+    .progress-goal-panel,
+    .progress-information {
+        padding: 22px;
+    }
+
+    .progress-battery {
+        height: 85px;
+    }
+
+    .progress-battery strong {
+        font-size: 2.3rem;
+    }
+
+    .progress-activity-card img {
+        height: 190px;
+    }
+
+    .progress-activity-content {
+        padding: 16px;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .progress-battery-fill {
+        transition: none;
+    }
+
+}
+
+/* ========================================
+   25. Customer Notifications
+   ======================================== */
+
+/* 25.1 Notification toolbar */
+
+.notification-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 20px;
+    padding: 20px;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+}
+
+.notification-tabs {
+    display: flex;
+    gap: 8px;
+    padding: 5px;
+    background: var(--ivory);
+    border-radius: 12px;
+}
+
+.notification-tab {
+    border: 0;
+    background: transparent;
+    color: var(--muted-text);
+    border-radius: 8px;
+    padding: 12px 20px;
+    font-size: 0.9rem;
+    transition: background var(--transition);
+}
+
+.notification-tab.active {
+    background: var(--powder-pink);
+    color: var(--deep-rose);
+    font-weight: 600;
+}
+
+.notification-tab:hover:not(:disabled) {
+    background: var(--powder-pink);
+}
+
+/* 25.2 Notification cards */
+
+.notification-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.notification-item {
+    display: grid;
+    grid-template-columns: 54px minmax(0, 1fr) auto;
+    gap: 20px;
+    align-items: start;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 24px;
+    box-shadow: var(--shadow);
+}
+
+.notification-item.unread {
+    background: var(--ivory);
+    border-left: 4px solid var(--rosewood);
+}
+
+.notification-item.read {
+    border-left: 4px solid var(--border);
+}
+
+/* 25.3 Notification icons */
+
+.notification-symbol {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background: var(--powder-pink);
+    color: var(--deep-rose);
+    font-size: 1.4rem;
+    font-weight: 600;
+}
+
+.notification-symbol.positive {
+    background: #E7F0E9;
+    color: var(--success);
+}
+
+.notification-symbol.negative {
+    background: #F8E5E8;
+    color: var(--danger);
+}
+
+.notification-symbol.warning {
+    background: #F5EBD9;
+    color: var(--warning);
+}
+
+/* 25.4 Notification content */
+
+.notification-item-title {
+    font-family: var(--heading-font);
+    color: var(--dark-brown);
+    font-size: 1.25rem;
+    margin-bottom: 8px;
+    overflow-wrap: anywhere;
+}
+
+.notification-item-message {
+    color: var(--muted-text);
+    line-height: 1.7;
+    font-size: 0.9rem;
+    overflow-wrap: anywhere;
+}
+
+.notification-item-date {
+    color: var(--muted-text);
+    font-size: 0.78rem;
+}
+
+.notification-type-label {
+    display: inline-block;
+    padding: 5px 10px;
+    border-radius: 20px;
+    background: var(--sand);
+    color: var(--dark-brown);
+    font-size: 0.72rem;
+}
+
+.notification-unread-label {
+    display: inline-block;
+    background: var(--deep-rose);
+    color: var(--white);
+    border-radius: 20px;
+    padding: 5px 10px;
+    font-size: 0.72rem;
+}
+
+.notification-item-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 12px;
+}
+
+.notification-item-actions .btn {
+    white-space: nowrap;
+    font-size: 0.8rem;
+}
+
+/* 25.5 Empty inbox */
+
+.notification-empty {
+    padding: 60px 25px;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    text-align: center;
+}
+
+.notification-empty-symbol {
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    background: var(--powder-pink);
+    color: var(--deep-rose);
+    display: grid;
+    place-items: center;
+    font-size: 2rem;
+    margin: 0 auto 20px;
+}
+
+/* 25.6 Pagination */
+
+.notification-pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+}
+
+#notificationPageIndicator {
+    font-size: 0.9rem;
+    color: var(--muted-text);
+}
+
+#notificationsMessage[hidden],
+#notificationPagination[hidden] {
+    display: none !important;
+}
+
+/* 25.7 Responsive notifications */
+
+@media (max-width: 575.98px) {
+
+    .notification-item {
+        grid-template-columns: 40px minmax(0, 1fr);
+        gap: 12px;
+        padding: 18px;
+    }
+
+    .notification-symbol {
+        width: 40px;
+        height: 40px;
+        font-size: 1rem;
+    }
+
+    .notification-item-actions {
+        grid-column: 2;
+        align-items: flex-start;
+    }
+
+    .notification-item-title {
+        font-size: 1.1rem;
+    }
+
+    .notification-toolbar {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .notification-tabs {
+        width: 100%;
+    }
+
+    .notification-tab {
+        flex: 1;
+        padding: 10px;
+    }
+
+    .notification-pagination {
+        gap: 10px;
+    }
+}
