@@ -3067,3 +3067,131 @@ img {
         transition: none;
     }
 }
+
+/* ========================================
+   22. Customer Waitlist Management
+   ======================================== */
+
+/* 22.1 Active waitlist cards */
+
+.waitlist-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    height: 100%;
+}
+
+.waitlist-card-content {
+    padding: 24px;
+}
+
+.waitlist-card-image {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+}
+
+/* 22.2 Private queue position */
+
+.waitlist-position-panel {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    background: var(--powder-pink);
+    border-radius: 12px;
+    padding: 20px;
+    margin: 20px 0;
+}
+
+.waitlist-position-number {
+    font-family: var(--heading-font);
+    color: var(--deep-rose);
+    font-size: 3rem;
+    line-height: 1;
+    flex-shrink: 0;
+}
+
+.waitlist-position-description {
+    font-size: 0.85rem;
+    color: var(--muted-text);
+    line-height: 1.6;
+}
+
+/* 22.3 Waitlist status indicators */
+
+.waitlist-status-waiting {
+    background: #F5EBD9;
+    color: var(--warning);
+}
+
+.waitlist-status-promoted {
+    background: #E7F0E9;
+    color: var(--success);
+}
+
+.waitlist-status-skipped,
+.waitlist-status-cancelled {
+    background: #F8E5E8;
+    color: var(--danger);
+}
+
+.waitlist-status-left {
+    background: var(--sand);
+    color: var(--muted-text);
+}
+
+/* 22.4 Policy information */
+
+.waitlist-policy-note {
+    background: var(--ivory);
+    border-left: 3px solid var(--rose);
+    padding: 18px;
+    border-radius: 10px;
+    color: var(--muted-text);
+    font-size: 0.9rem;
+    line-height: 1.8;
+}
+
+.waitlist-policy-note p:last-child {
+    margin-bottom: 0;
+}
+
+/* 22.5 Hidden feedback */
+
+#waitlistMessage[hidden],
+#leaveWaitlistMessage[hidden] {
+    display: none !important;
+}
+
+/* 22.6 Mobile responsiveness */
+
+@media (max-width: 575.98px) {
+
+    .waitlist-card-content {
+        padding: 18px;
+    }
+
+    .waitlist-card-image {
+        height: 170px;
+    }
+
+    .waitlist-position-panel {
+        padding: 15px;
+        gap: 15px;
+    }
+
+    .waitlist-position-number {
+        font-size: 2.5rem;
+    }
+
+    #leaveWaitlistModal .modal-footer {
+        flex-direction: column;
+    }
+
+    #leaveWaitlistModal .modal-footer .btn {
+        width: 100%;
+        margin: 0;
+    }
+}

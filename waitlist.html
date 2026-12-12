@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Waitlist | StudioFlow</title>
+
+    <link rel="icon" type="image/svg+xml"
+          href="assets/images/favicon.svg">
+
+    <link rel="stylesheet"
+          href="assets/css/bootstrap.min.css">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="customer-page">
+
+    <div id="portalMessage" class="container py-4" role="status">
+        Loading your waitlist...
+    </div>
+
+    <div id="customerPortal" hidden>
+
+        <!-- Shared customer header -->
+
+        <header class="customer-header">
+            <div class="container-fluid customer-header-inner">
+
+                <div class="d-flex align-items-center gap-3">
+
+                    <button type="button"
+                            class="btn btn-outline-rose d-lg-none"
+                            data-bs-toggle="collapse"
+                            data-bs-target="#customerSidebar"
+                            aria-controls="customerSidebar"
+                            aria-expanded="false">
+                        Menu
+                    </button>
+
+                    <a href="home.html" class="brand-name">
+                        StudioFlow
+                    </a>
+
+                </div>
+
+                <div class="customer-header-actions">
+
+                    <a href="notifications.html"
+                       class="customer-notification-link">
+
+                        Notifications
+
+                        <span id="notificationBadge"
+                              class="notification-count"
+                              hidden></span>
+
+                    </a>
+
+                    <a href="profile.html"
+                       class="customer-account-link">
+
+                        <span id="customerHeaderName"></span>
+
+                    </a>
+
+                </div>
+
+            </div>
+        </header>
+
+        <div class="customer-layout">
+
+            <aside id="customerSidebar"
+                   class="customer-sidebar collapse d-lg-block">
+
+                <div id="customerNavigation"></div>
+
+            </aside>
+
+            <main class="customer-main">
+
+                <!-- 1. Introduction -->
+
+                <section class="bookings-banner">
+
+                    <div class="bookings-banner-content">
+
+                        <p class="section-label">
+                            Good Things Take Time
+                        </p>
+
+                        <h1>My Waitlist.</h1>
+
+                        <p>
+                            Your favourite session may be fully booked,
+                            but your next moment of movement could be
+                            just around the corner.
+                        </p>
+
+                        <a href="schedule.html" class="btn btn-rose">
+                            Explore Sessions
+                        </a>
+
+                    </div>
+
+                    <img src="assets/images/interior.jpeg"
+                         alt="StudioFlow wellness studio"
+                         class="bookings-banner-image">
+
+                </section>
+
+                <div id="waitlistMessage"
+                     class="alert mt-4"
+                     role="status"
+                     hidden></div>
+
+                <!-- 2. Waitlist statistics -->
+
+                <section class="row g-3 mt-3">
+
+                    <div class="col-6 col-xl-3">
+                        <div class="dashboard-card booking-metric">
+                            <span class="metric-label">Currently Waiting</span>
+                            <strong id="waitingCount" class="metric-value">—</strong>
+                            <span class="dashboard-muted">Active waitlist entries</span>
+                        </div>
+                    </div>
+
+                    <div class="col-6 col-xl-3">
+                        <div class="dashboard-card booking-metric">
+                            <span class="metric-label">Promoted</span>
+                            <strong id="promotedCount" class="metric-value">—</strong>
+                            <span class="dashboard-muted">Successful reservations</span>
+                        </div>
+                    </div>
+
+                    <div class="col-6 col-xl-3">
+                        <div class="dashboard-card booking-metric">
+                            <span class="metric-label">Closed Entries</span>
+                            <strong id="closedCount" class="metric-value">—</strong>
+                            <span class="dashboard-muted">Other completed entries</span>
+                        </div>
+                    </div>
+
+                    <div class="col-6 col-xl-3">
+                        <div class="dashboard-card booking-metric">
+                            <span class="metric-label">Available Credits</span>
+                            <strong id="waitlistCredits" class="metric-value">—</strong>
+                            <a href="wallet.html" class="booking-metric-link">
+                                Manage Class Packs
+                            </a>
+                        </div>
+                    </div>
+
+                </section>
+
+                <!-- 3. Active waitlist -->
+
+                <section class="mt-5">
+
+                    <div class="d-flex justify-content-between
+                                align-items-center flex-wrap gap-3 mb-4">
+
+                        <div>
+                            <p class="section-label">Your Place In Line</p>
+                            <h2 class="section-title">Active Waitlist</h2>
+                        </div>
+
+                        <button id="refreshWaitlistButton"
+                                type="button"
+                                class="btn btn-outline-rose">
+                            Refresh Position
+                        </button>
+
+                    </div>
+
+                    <div id="activeWaitlistContainer"
+                         class="row g-4">
+
+                        Loading active entries...
+
+                    </div>
+
+                </section>
+
+                <!-- 4. Waitlist history -->
+
+                <section class="mt-5">
+
+                    <p class="section-label">Previous Requests</p>
+
+                    <h2 class="section-title">Waitlist History</h2>
+
+                    <div class="dashboard-card my-4">
+
+                        <label for="waitlistStatusFilter"
+                               class="form-label">
+                            Filter by Status
+                        </label>
+
+                        <select id="waitlistStatusFilter"
+                                class="form-select">
+
+                            <option value="">All Statuses</option>
+                            <option value="promoted">Promoted</option>
+                            <option value="skipped">Skipped</option>
+                            <option value="left">Left</option>
+                            <option value="cancelled">Cancelled</option>
+
+                        </select>
+
+                    </div>
+
+                    <p id="waitlistHistoryCount"
+                       class="dashboard-muted"></p>
+
+                    <div id="waitlistHistoryContainer"
+                         class="booking-history-list">
+
+                        Loading history...
+
+                    </div>
+
+                </section>
+
+                <!-- 5. Waitlist policy -->
+
+                <section class="dashboard-card mt-5">
+
+                    <p class="section-label">Before Your Next Session</p>
+
+                    <h2 class="dashboard-heading">
+                        How Your Waitlist Works
+                    </h2>
+
+                    <div id="waitlistPolicyContainer">
+                        Loading policy...
+                    </div>
+
+                </section>
+
+            </main>
+
+        </div>
+
+    </div>
+
+    <!-- 6. Leave waitlist confirmation -->
+
+    <div class="modal fade studio-modal"
+         id="leaveWaitlistModal"
+         tabindex="-1"
+         aria-labelledby="leaveWaitlistTitle"
+         aria-hidden="true">
+
+        <div class="modal-dialog modal-dialog-centered
+                    modal-dialog-scrollable">
+
+            <div class="modal-content">
+
+                <div class="modal-header">
+
+                    <h2 class="modal-title fs-5"
+                        id="leaveWaitlistTitle">
+                        Leave Your Waitlist?
+                    </h2>
+
+                    <button type="button"
+                            class="btn-close"
+                            data-bs-dismiss="modal"
+                            aria-label="Close"></button>
+
+                </div>
+
+                <div class="modal-body">
+
+                    <div id="leaveWaitlistDetails"
+                         class="reservation-summary"></div>
+
+                    <div class="cancellation-refund-notice
+                                is-non-refundable">
+
+                        Leaving removes your current queue position.
+                        If you join again, you will receive a new
+                        position in the queue.
+
+                        No credits are deducted when joining a waitlist.
+
+                    </div>
+
+                    <div id="leaveWaitlistMessage"
+                         class="alert"
+                         role="status"
+                         hidden></div>
+
+                </div>
+
+                <div class="modal-footer">
+
+                    <button type="button"
+                            class="btn btn-outline-rose"
+                            data-bs-dismiss="modal">
+                        Stay on Waitlist
+                    </button>
+
+                    <button id="confirmLeaveWaitlist"
+                            type="button"
+                            class="btn btn-cancel-booking">
+                        Leave Waitlist
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <script src="assets/js/bootstrap.bundle.min.js"></script>
+    <script src="config.js"></script>
+    <script src="customer.js"></script>
+    <script src="waitlist.js"></script>
+
+</body>
+</html>
