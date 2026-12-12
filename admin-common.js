@@ -223,7 +223,10 @@ function renderAdminNavigation(activePage) {
     // are implemented in Step 17.
 
     const availablePages = new Set([
-        'dashboard'
+        'dashboard',
+        'classes',
+        'instructors',
+        'sessions'
     ]);
 
     const container = document.getElementById(

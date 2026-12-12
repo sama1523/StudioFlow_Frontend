@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Manage Sessions | StudioFlow</title>
+
+    <link rel="stylesheet" href="assets/css/bootstrap.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="admin-page">
+
+    <div id="adminPortalMessage" class="container py-4">
+        Loading management portal...
+    </div>
+
+    <div id="adminPortal" hidden>
+
+        <header class="admin-header">
+
+            <div class="d-flex align-items-center gap-3">
+
+                <button class="btn btn-outline-rose d-lg-none"
+                        data-bs-toggle="collapse"
+                        data-bs-target="#adminSidebar">
+                    Menu
+                </button>
+
+                <a href="admin.html" class="brand-name">
+                    StudioFlow
+                </a>
+
+                <span class="admin-header-label">
+                    Studio Management
+                </span>
+
+            </div>
+
+            <div class="admin-account">
+
+                <div>
+                    <strong id="adminHeaderName"></strong>
+                    <small>Administrator</small>
+                </div>
+
+                <div id="adminAvatar" class="admin-avatar"></div>
+
+            </div>
+
+        </header>
+
+        <div class="admin-layout">
+
+            <aside id="adminSidebar"
+                   class="admin-sidebar collapse d-lg-block">
+
+                <div id="adminNavigation"></div>
+
+            </aside>
+
+            <main class="admin-main">
+
+                <section class="admin-welcome">
+
+                    <div>
+                        <p class="section-label">Studio Management</p>
+                        <h1 id="managementTitle"></h1>
+                        <p id="managementDescription"></p>
+                    </div>
+
+                    <button id="createRecordButton"
+                            class="btn btn-rose">
+                        Add New
+                    </button>
+
+                </section>
+
+                <div id="managementMessage"
+                     class="alert mt-4"
+                     role="status"
+                     hidden></div>
+
+                <section id="managementMetrics"
+                         class="admin-kpi-grid mt-4"></section>
+
+                <section class="admin-panel mt-4">
+
+                    <div class="admin-panel-heading">
+
+                        <h2 id="managementTableTitle">Records</h2>
+
+                        <button id="refreshRecordsButton"
+                                class="btn btn-outline-rose">
+                            Refresh
+                        </button>
+
+                    </div>
+
+                    <div class="management-filters">
+
+                        <input type="search"
+                               id="managementSearch"
+                               class="form-control"
+                               placeholder="Search records..."
+                               aria-label="Search records">
+
+                        <select id="managementStatusFilter"
+                                class="form-select"
+                                aria-label="Filter by status">
+                            <option value="all">All statuses</option>
+                        </select>
+
+                        <select id="managementCategoryFilter"
+                                class="form-select"
+                                aria-label="Filter by category"
+                                hidden></select>
+
+                    </div>
+
+                    <p id="managementResultCount"
+                       class="management-result-count"></p>
+
+                    <div id="managementTable"></div>
+
+                </section>
+
+            </main>
+
+        </div>
+
+    </div>
+
+    <!-- Create and edit modal -->
+
+    <div class="modal fade"
+         id="recordModal"
+         tabindex="-1"
+         aria-labelledby="recordModalTitle"
+         aria-hidden="true">
+
+        <div class="modal-dialog modal-lg modal-dialog-scrollable">
+
+            <div class="modal-content management-modal">
+
+                <div class="modal-header">
+
+                    <h2 id="recordModalTitle"
+                        class="modal-title fs-4">
+                        Manage Record
+                    </h2>
+
+                    <button type="button"
+                            class="btn-close"
+                            data-bs-dismiss="modal"
+                            aria-label="Close"></button>
+
+                </div>
+
+                <form id="recordForm">
+
+                    <div class="modal-body">
+
+                        <div id="recordFormFields"></div>
+
+                        <div id="recordFormMessage"
+                             class="alert mt-3"
+                             role="status"
+                             hidden></div>
+
+                    </div>
+
+                    <div class="modal-footer">
+
+                        <button type="button"
+                                class="btn btn-outline-rose"
+                                data-bs-dismiss="modal">
+                            Cancel
+                        </button>
+
+                        <button type="submit"
+                                id="saveRecordButton"
+                                class="btn btn-rose">
+                            Save Record
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Confirmation modal -->
+
+    <div class="modal fade"
+         id="recordActionModal"
+         tabindex="-1"
+         aria-labelledby="recordActionTitle"
+         aria-hidden="true">
+
+        <div class="modal-dialog modal-dialog-centered">
+
+            <div class="modal-content management-modal">
+
+                <div class="modal-header">
+
+                    <h2 id="recordActionTitle"
+                        class="modal-title fs-4">
+                        Confirm Action
+                    </h2>
+
+                    <button type="button"
+                            class="btn-close"
+                            data-bs-dismiss="modal"
+                            aria-label="Close"></button>
+
+                </div>
+
+                <div class="modal-body">
+
+                    <p id="recordActionDescription"></p>
+
+                    <div id="recordActionMessage"
+                         class="alert"
+                         role="status"
+                         hidden></div>
+
+                </div>
+
+                <div class="modal-footer">
+
+                    <button type="button"
+                            class="btn btn-outline-rose"
+                            data-bs-dismiss="modal">
+                        Go Back
+                    </button>
+
+                    <button type="button"
+                            id="confirmRecordAction"
+                            class="btn btn-rose">
+                        Confirm
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <script src="assets/js/bootstrap.bundle.min.js"></script>
+    <script src="config.js"></script>
+    <script src="admin-common.js"></script>
+    <script src="admin-management.js"></script>
+    <script src="admin-sessions.js"></script>
+
+</body>
+</html>

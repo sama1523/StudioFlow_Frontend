@@ -4766,3 +4766,199 @@ button.admin-nav-link:hover {
         transition: none;
     }
 }
+
+/* ========================================
+   28. Administrator Studio Management
+   ======================================== */
+
+/* 28.1 Search and filters */
+
+.management-filters {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 14px;
+    margin-bottom: 18px;
+}
+
+.management-result-count {
+    color: var(--muted-text);
+    font-size: .8rem;
+    margin-bottom: 18px;
+}
+
+/* 28.2 Management records */
+
+.management-record-name {
+    color: var(--dark-brown);
+    font-weight: 600;
+    display: block;
+}
+
+.management-record-description {
+    color: var(--muted-text);
+    font-size: .75rem;
+    line-height: 1.6;
+    max-width: 280px;
+    margin-top: 5px;
+}
+
+.management-record-image {
+    width: 65px;
+    height: 65px;
+    object-fit: cover;
+    border-radius: 10px;
+    background: var(--powder-pink);
+}
+
+.management-record-identity {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-width: 200px;
+}
+
+/* 28.3 Record actions */
+
+.management-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    min-width: 150px;
+}
+
+.management-actions .btn {
+    font-size: .72rem;
+    padding: 7px 12px;
+}
+
+.management-danger-button {
+    color: var(--danger);
+    background: transparent;
+    border: 1px solid var(--danger);
+    border-radius: 8px;
+}
+
+.management-danger-button:hover {
+    color: white;
+    background: var(--danger);
+}
+
+.management-success-button {
+    color: var(--success);
+    background: transparent;
+    border: 1px solid var(--success);
+    border-radius: 8px;
+}
+
+.management-success-button:hover {
+    color: white;
+    background: var(--success);
+}
+
+/* 28.4 Management modals */
+
+.management-modal {
+    background: var(--ivory);
+    border: 0;
+    border-radius: var(--radius);
+}
+
+.management-modal .modal-title {
+    font-family: var(--heading-font);
+    color: var(--dark-brown);
+}
+
+.management-modal .modal-header,
+.management-modal .modal-footer {
+    padding: 20px 25px;
+    border-color: var(--border);
+}
+
+.management-modal .modal-body {
+    padding: 25px;
+}
+
+.management-modal .form-label {
+    color: var(--dark-brown);
+    font-size: .85rem;
+    font-weight: 600;
+}
+
+.management-modal textarea {
+    min-height: 110px;
+    resize: vertical;
+}
+
+.management-form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+}
+
+.management-field-full {
+    grid-column: 1 / -1;
+}
+
+.management-form-note {
+    padding: 15px;
+    background: var(--sand);
+    border-radius: 10px;
+    font-size: .8rem;
+    color: var(--dark-brown);
+    line-height: 1.6;
+}
+
+.management-image-preview {
+    width: 100%;
+    max-width: 240px;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 12px;
+    margin-top: 12px;
+}
+
+/* 28.5 Session capacity */
+
+.management-capacity {
+    min-width: 100px;
+}
+
+.management-capacity-track {
+    height: 8px;
+    background: var(--powder-pink);
+    border-radius: 10px;
+    overflow: hidden;
+    margin-top: 7px;
+}
+
+.management-capacity-fill {
+    height: 100%;
+    background: var(--rosewood);
+    border-radius: 10px;
+}
+
+/* 28.6 Hidden elements */
+
+#managementMessage[hidden],
+#recordFormMessage[hidden],
+#recordActionMessage[hidden],
+#managementCategoryFilter[hidden] {
+    display: none !important;
+}
+
+/* 28.7 Responsive management */
+
+@media (max-width: 767.98px) {
+
+    .management-filters {
+        grid-template-columns: 1fr;
+    }
+
+    .management-form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .management-modal .modal-body {
+        padding: 18px;
+    }
+}
