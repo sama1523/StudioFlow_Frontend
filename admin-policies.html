@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Studio Policies | StudioFlow</title>
+
+    <link rel="stylesheet" href="assets/css/bootstrap.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="admin-page">
+
+    <div id="policiesLoading" class="container py-4">
+        Loading studio policies...
+    </div>
+
+    <div id="policiesPortal" hidden>
+
+        <header class="admin-header">
+
+            <div class="d-flex align-items-center gap-3">
+
+                <button class="btn btn-outline-rose d-lg-none"
+                        data-bs-toggle="collapse"
+                        data-bs-target="#adminSidebar">
+                    Menu
+                </button>
+
+                <a href="admin.html" class="brand-name">
+                    StudioFlow
+                </a>
+
+                <span class="admin-header-label">
+                    Studio Management
+                </span>
+
+            </div>
+
+            <div class="admin-account">
+
+                <div>
+                    <strong id="adminHeaderName"></strong>
+                    <small>Administrator</small>
+                </div>
+
+                <div id="adminAvatar" class="admin-avatar"></div>
+
+            </div>
+
+        </header>
+
+        <div class="admin-layout">
+
+            <aside id="adminSidebar"
+                   class="admin-sidebar collapse d-lg-block">
+
+                <div id="adminNavigation"></div>
+
+            </aside>
+
+            <main class="admin-main">
+
+                <section class="admin-welcome">
+
+                    <div>
+
+                        <p class="section-label">
+                            Settings
+                        </p>
+
+                        <h1>Studio Policies</h1>
+
+                        <p>
+                            Manage reservation rules, cancellation
+                            conditions and automatic waitlist promotion.
+                        </p>
+
+                    </div>
+
+                    <button id="refreshPolicies"
+                            class="btn btn-outline-rose">
+                        Refresh
+                    </button>
+
+                </section>
+
+                <div id="policiesMessage"
+                     class="alert mt-4"
+                     role="status"
+                     hidden></div>
+
+                <!-- Current policy summary -->
+
+                <section class="admin-kpi-grid mt-4">
+
+                    <article class="admin-kpi admin-kpi-primary">
+
+                        <span>Cancellation Window</span>
+
+                        <strong id="currentCancellationHours">
+                            —
+                        </strong>
+
+                        <small>Minimum notice for credit refunds</small>
+
+                    </article>
+
+                    <article class="admin-kpi">
+
+                        <span>Waitlist Promotion Cutoff</span>
+
+                        <strong id="currentPromotionHours">
+                            —
+                        </strong>
+
+                        <small>Minimum notice for automatic promotion</small>
+
+                    </article>
+
+                    <article class="admin-kpi">
+
+                        <span>Last Updated By</span>
+
+                        <strong id="policyUpdatedBy">
+                            —
+                        </strong>
+
+                        <small id="policyUpdatedAt">
+                            —
+                        </small>
+
+                    </article>
+
+                </section>
+
+                <!-- Policy configuration -->
+
+                <section class="admin-panel mt-4">
+
+                    <div class="admin-panel-heading">
+
+                        <h2>Booking Rules</h2>
+
+                    </div>
+
+                    <form id="policiesForm">
+
+                        <div class="row g-4">
+
+                            <div class="col-md-6">
+
+                                <label for="cancellationHours"
+                                       class="form-label">
+
+                                    Cancellation Window (Hours)
+
+                                </label>
+
+                                <input id="cancellationHours"
+                                       type="number"
+                                       class="form-control"
+                                       min="0"
+                                       max="168"
+                                       step="1"
+                                       required>
+
+                                <small class="finance-muted d-block mt-2">
+
+                                    Customers cancelling at least this
+                                    many hours before a session are
+                                    eligible for a credit refund.
+
+                                </small>
+
+                            </div>
+
+                            <div class="col-md-6">
+
+                                <label for="promotionCutoffHours"
+                                       class="form-label">
+
+                                    Waitlist Promotion Cutoff (Hours)
+
+                                </label>
+
+                                <input id="promotionCutoffHours"
+                                       type="number"
+                                       class="form-control"
+                                       min="0"
+                                       max="168"
+                                       step="1"
+                                       required>
+
+                                <small class="finance-muted d-block mt-2">
+
+                                    Automatic waitlist promotion stops
+                                    when the remaining time before a
+                                    session reaches this limit.
+
+                                </small>
+
+                            </div>
+
+                        </div>
+
+                        <hr class="my-4">
+
+                        <div class="admin-panel-heading">
+
+                            <h2>Customer Policy Information</h2>
+
+                        </div>
+
+                        <div class="mb-3">
+
+                            <label for="policyText"
+                                   class="form-label">
+
+                                Published Studio Policy
+
+                            </label>
+
+                            <textarea id="policyText"
+                                      class="form-control"
+                                      rows="12"
+                                      minlength="10"
+                                      maxlength="5000"
+                                      required></textarea>
+
+                            <div class="d-flex justify-content-between mt-2">
+
+                                <small class="finance-muted">
+
+                                    Policy information available to customers.
+
+                                </small>
+
+                                <small id="policyCharacterCount"
+                                       class="finance-muted">
+
+                                    0 / 5000
+
+                                </small>
+
+                            </div>
+
+                        </div>
+
+                        <div class="finance-note mt-4">
+
+                            <strong>Important:</strong>
+
+                            Changes to the booking rules affect subsequent
+                            cancellation and waitlist operations.
+
+                            Ensure that the published policy text matches
+                            the configured rules.
+
+                        </div>
+
+                        <div class="d-flex flex-wrap justify-content-end gap-3 mt-4">
+
+                            <button id="resetPolicies"
+                                    type="button"
+                                    class="btn btn-outline-rose"
+                                    disabled>
+
+                                Discard Changes
+
+                            </button>
+
+                            <button id="savePolicies"
+                                    type="submit"
+                                    class="btn btn-rose"
+                                    disabled>
+
+                                Save Policies
+
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </section>
+
+                <!-- Published policy preview -->
+
+                <section class="admin-panel mt-4">
+
+                    <div class="admin-panel-heading">
+
+                        <h2>Published Policy Preview</h2>
+
+                    </div>
+
+                    <div id="publishedPolicyPreview"
+                         style="white-space: pre-wrap; overflow-wrap: anywhere;">
+                    </div>
+
+                </section>
+
+            </main>
+
+        </div>
+
+    </div>
+
+    <script src="assets/js/bootstrap.bundle.min.js"></script>
+    <script src="config.js"></script>
+    <script src="admin-common.js"></script>
+    <script src="admin-finance.js"></script>
+    <script src="admin-policies.js"></script>
+
+</body>
+</html>

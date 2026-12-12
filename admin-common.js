@@ -222,7 +222,8 @@ function renderAdminNavigation(activePage) {
         'waitlist',
         'attendance',
         'packs',
-        'purchases'
+        'purchases',
+        'policies'
     ]);
 
     const container = document.getElementById(
