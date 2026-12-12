@@ -21,8 +21,6 @@ async function requireAdmin() {
     return user;
 }
 
-// Authenticated administrator API requests
-
 async function adminRequest(
     endpoint,
     method = 'GET',
@@ -45,7 +43,6 @@ async function adminRequest(
     if (!result.ok) {
 
         const error = new Error(
-
             result.data?.message ||
             'Unable to complete administrator request.'
         );
@@ -57,8 +54,6 @@ async function adminRequest(
 
     return result.data;
 }
-
-// Date and time formatting
 
 function adminFormatDateTime(value) {
 
@@ -83,8 +78,6 @@ function adminFormatDateTime(value) {
     }).format(date);
 }
 
-// Currency formatting
-
 function adminMoney(value) {
 
     if (
@@ -105,8 +98,6 @@ function adminMoney(value) {
     }).format(Number(value));
 }
 
-// Format database labels
-
 function adminLabel(value) {
 
     return String(value ?? '—')
@@ -118,8 +109,6 @@ function adminLabel(value) {
             letter => letter.toUpperCase()
         );
 }
-
-// Administrator status badges
 
 function adminStatusBadge(status) {
 
@@ -149,13 +138,14 @@ function adminStatusBadge(status) {
         : 'unknown';
 
     return `
+
         <span class="admin-status admin-status-${safeStatus}">
+
             ${esc(adminLabel(status))}
+
         </span>
     `;
 }
-
-// Shared administrator navigation
 
 function renderAdminNavigation(activePage) {
 
@@ -207,7 +197,7 @@ function renderAdminNavigation(activePage) {
 
                 ['purchases', 'admin-purchases.html', 'Purchase Requests'],
 
-                ['credits', 'admin-credits.html', 'Credit Adjustments']
+                ['credits', 'admin-purchases.html?status=approved', 'Credit Adjustments']
             ]
         },
 
@@ -227,6 +217,10 @@ function renderAdminNavigation(activePage) {
         'classes',
         'instructors',
         'sessions',
+        'customers',
+        'bookings',
+        'waitlist',
+        'attendance',
         'packs',
         'purchases'
     ]);
@@ -298,7 +292,11 @@ function renderAdminNavigation(activePage) {
                     'true'
                 );
 
-                link.title = 'Coming in Step 17';
+                link.title = id === 'credits'
+
+                    ? 'Available through Purchase Requests'
+
+                    : 'Coming in Step 17';
             }
 
             section.appendChild(link);
@@ -348,8 +346,6 @@ function renderAdminNavigation(activePage) {
         });
 }
 
-// Shared administrator header
-
 function renderAdminHeader(user) {
 
     document.getElementById('adminHeaderName')
@@ -369,18 +365,17 @@ function renderAdminHeader(user) {
             .join('');
 }
 
-// Empty state
-
 function adminEmptyState(message) {
 
     return `
+
         <div class="admin-empty-state">
+
             ${esc(message)}
+
         </div>
     `;
 }
-
-// Shared administrator table
 
 function renderAdminTable(
     containerId,
@@ -445,8 +440,6 @@ function renderAdminTable(
         </div>
     `;
 }
-
-// Initialize administrator portal
 
 async function initializeAdminPortal(activePage) {
 
