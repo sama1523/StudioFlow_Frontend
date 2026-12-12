@@ -416,11 +416,174 @@ async function loadPolicies() {
     }
 }
 
+// ========================================
+// Authentication-aware navigation
+// ========================================
+
+
+// 1. Display guest navigation
+
+function showGuestNavigation(container) {
+
+    container.innerHTML = `
+        <a href="login.html"
+           class="btn btn-outline-rose">
+            Log In
+        </a>
+
+        <a href="signup.html"
+           class="btn btn-rose">
+            Join StudioFlow
+        </a>
+    `;
+}
+
+
+// 2. Display authenticated navigation
+
+function showAuthenticatedNavigation(container, user) {
+
+    const isAdmin = user.role === 'admin';
+
+    const dashboardPage = isAdmin
+        ? 'admin.html'
+        : 'home.html';
+
+    const dashboardLabel = isAdmin
+        ? 'Admin Dashboard'
+        : 'My Dashboard';
+
+    container.innerHTML = `
+        <a href="${dashboardPage}"
+           class="btn btn-outline-rose">
+
+            ${dashboardLabel}
+
+        </a>
+
+        <button type="button"
+                id="navigationLogoutButton"
+                class="btn btn-rose">
+
+            Log Out
+
+        </button>
+    `;
+
+    const logoutButton =
+        document.getElementById('navigationLogoutButton');
+
+    logoutButton.addEventListener('click', async () => {
+
+        logoutButton.disabled = true;
+
+        logoutButton.textContent = 'Logging out...';
+
+        try {
+
+            await logout();
+
+        } catch (error) {
+
+            console.error('Logout failed:', error);
+
+            alert('Unable to log out. Please try again.');
+
+            logoutButton.disabled = false;
+
+            logoutButton.textContent = 'Log Out';
+
+        }
+
+    });
+
+}
+
+
+// 3. Update registration call-to-action links
+
+function updateAccountLinks(user) {
+
+    const signupLinks =
+        document.querySelectorAll(
+            'main a[href="signup.html"]'
+        );
+
+    signupLinks.forEach(link => {
+
+        if (user.role === 'admin') {
+
+            link.href = 'admin.html';
+
+            link.textContent = 'Admin Dashboard';
+
+        } else {
+
+            link.href = 'home.html';
+
+            link.textContent = 'My Dashboard';
+
+        }
+
+    });
+
+}
+
+
+// 4. Check authentication status
+
+async function checkAuthentication() {
+
+    const container =
+        document.getElementById('navigationActions');
+
+    if (!container) {
+        return;
+    }
+
+    try {
+
+        const user = await getCurrentUser();
+
+        if (!user) {
+
+            showGuestNavigation(container);
+
+            return;
+        }
+
+        if (
+            user.role !== 'customer' &&
+            user.role !== 'admin'
+        ) {
+
+            showGuestNavigation(container);
+
+            return;
+        }
+
+        showAuthenticatedNavigation(container, user);
+
+        updateAccountLinks(user);
+
+    } catch (error) {
+
+        console.error(
+            'Unable to verify authentication:',
+            error
+        );
+
+        showGuestNavigation(container);
+
+    }
+
+}
 
 // 9. Initialize homepage
 
 document.addEventListener('DOMContentLoaded', () => {
 
+    checkAuthentication();
     loadClasses();
     loadInstructors();
     loadPacks();
