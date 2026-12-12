@@ -856,3 +856,765 @@ img {
     }
 
 }
+
+/* ========================================
+   19. Customer Dashboard
+   ======================================== */
+
+
+/* 19.1 Customer page */
+
+.customer-page {
+    min-height: 100vh;
+    background-color: var(--ivory);
+}
+
+#customerPortal[hidden],
+#profileReminder[hidden],
+#notificationBadge[hidden],
+#portalMessage[hidden] {
+    display: none !important;
+}
+
+
+/* 19.2 Customer header */
+
+.customer-header {
+    background-color: var(--white);
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.customer-header-inner {
+    min-height: 76px;
+    padding: 15px 30px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.customer-header-actions {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+.customer-notification-link,
+.customer-account-link {
+    color: var(--dark-brown);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.customer-notification-link:hover,
+.customer-account-link:hover {
+    color: var(--deep-rose);
+}
+
+.customer-account-link {
+    background-color: var(--powder-pink);
+    padding: 10px 18px;
+    border-radius: 30px;
+}
+
+.notification-count {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 22px;
+    height: 22px;
+    padding: 3px 6px;
+    margin-left: 4px;
+    border-radius: 20px;
+    background-color: var(--deep-rose);
+    color: var(--white);
+    font-size: 11px;
+}
+
+
+/* 19.3 Customer portal layout */
+
+.customer-layout {
+    display: grid;
+    grid-template-columns: 245px minmax(0, 1fr);
+    min-height: calc(100vh - 76px);
+}
+
+.customer-main {
+    min-width: 0;
+    width: 100%;
+    max-width: 1600px;
+    padding: 30px;
+    margin: 0 auto;
+}
+
+
+/* 19.4 Customer sidebar */
+
+.customer-sidebar {
+    background-color: var(--white);
+    border-right: 1px solid var(--border);
+    padding: 30px 20px;
+}
+
+.customer-sidebar .section-label {
+    padding-left: 14px;
+    margin-bottom: 20px;
+}
+
+.customer-menu {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.customer-menu-link {
+    display: block;
+    width: 100%;
+    padding: 13px 15px;
+    border-radius: 10px;
+    color: var(--muted-text);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    transition: var(--transition);
+}
+
+.customer-menu-link:hover {
+    background-color: var(--ivory);
+    color: var(--deep-rose);
+}
+
+.customer-menu-link.active {
+    background-color: var(--powder-pink);
+    color: var(--deep-rose);
+    font-weight: 700;
+    box-shadow: inset 3px 0 var(--rosewood);
+}
+
+.customer-menu hr {
+    border-color: var(--border);
+    opacity: 1;
+    margin: 18px 0;
+}
+
+.customer-logout {
+    border: none;
+    background: transparent;
+    text-align: left;
+    color: var(--danger);
+    cursor: pointer;
+}
+
+.customer-logout:hover {
+    color: var(--danger);
+    background-color: var(--powder-pink);
+}
+
+
+/* 19.5 Personalized welcome banner */
+
+.dashboard-welcome {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    background-color: var(--powder-pink);
+    border-radius: 22px;
+    overflow: hidden;
+    min-height: 300px;
+}
+
+.dashboard-welcome-content {
+    padding: 40px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+}
+
+.dashboard-welcome h1 {
+    font-family: var(--heading-font);
+    font-size: clamp(2rem, 3.5vw, 3.4rem);
+    line-height: 1.15;
+    letter-spacing: -1px;
+    color: var(--dark-brown);
+    margin-bottom: 18px;
+    overflow-wrap: anywhere;
+}
+
+.dashboard-welcome-content p:not(.section-label) {
+    max-width: 420px;
+    color: var(--muted-text);
+    line-height: 1.7;
+    margin-bottom: 24px;
+}
+
+.dashboard-welcome-image {
+    display: block;
+    width: 100%;
+    height: 100%;
+    min-height: 300px;
+    object-fit: cover;
+    object-position: center;
+}
+
+
+/* 19.6 Profile completion reminder */
+
+.profile-reminder {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    background-color: var(--sand);
+    border-radius: var(--radius);
+    padding: 22px 25px;
+    margin-top: 24px;
+}
+
+.profile-reminder h2 {
+    font-family: var(--heading-font);
+    font-size: 21px;
+    margin-bottom: 6px;
+    color: var(--dark-brown);
+}
+
+.profile-reminder p {
+    color: var(--muted-text);
+    font-size: 14px;
+    margin-bottom: 0;
+}
+
+.profile-reminder .btn {
+    flex-shrink: 0;
+}
+
+
+/* 19.7 Dashboard sections and cards */
+
+.customer-page .dashboard-section {
+    margin-top: 28px;
+}
+
+.customer-page .dashboard-card {
+    background-color: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 26px;
+}
+
+.customer-page .dashboard-heading {
+    font-family: var(--heading-font);
+    color: var(--dark-brown);
+    font-size: 26px;
+    margin-bottom: 15px;
+}
+
+.dashboard-section-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.dashboard-section-header .dashboard-heading {
+    margin-bottom: 0;
+}
+
+.dashboard-muted {
+    color: var(--muted-text);
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.dashboard-text-link {
+    color: var(--deep-rose);
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.dashboard-text-link:hover {
+    color: var(--rosewood);
+    text-decoration: underline;
+}
+
+
+/* 19.8 Account overview cards */
+
+.overview-card {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    border-top: 4px solid var(--rosewood) !important;
+}
+
+.customer-page .metric-label {
+    color: var(--muted-text);
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+.customer-page .metric-value {
+    font-family: var(--heading-font);
+    color: var(--deep-rose);
+    font-size: 46px;
+    line-height: 1.2;
+    margin-bottom: 10px;
+}
+
+.overview-description {
+    color: var(--muted-text);
+    font-size: 13px;
+    margin-bottom: 18px;
+}
+
+.overview-card .dashboard-text-link {
+    margin-top: auto;
+}
+
+
+/* 19.9 Flow Meter */
+
+.flow-meter-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-top: 25px;
+    margin-bottom: 12px;
+    font-size: 14px;
+    color: var(--dark-brown);
+}
+
+.flow-meter-heading strong {
+    color: var(--deep-rose);
+    font-size: 23px;
+}
+
+.customer-page .flow-meter {
+    width: 100%;
+    height: 24px;
+    background-color: var(--powder-pink);
+    border-radius: 30px;
+    overflow: hidden;
+}
+
+.customer-page .flow-meter-fill {
+    height: 100%;
+    background: linear-gradient(
+        90deg,
+        var(--rose),
+        var(--deep-rose)
+    );
+    border-radius: 30px;
+    transition: width 0.6s ease;
+}
+
+.flow-attendance {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--dark-brown);
+    margin-top: 16px;
+    margin-bottom: 8px;
+}
+
+.flow-breakdown {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    background-color: var(--ivory);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px;
+}
+
+.flow-breakdown span {
+    color: var(--muted-text);
+    font-size: 13px;
+}
+
+.flow-breakdown strong {
+    font-family: var(--heading-font);
+    color: var(--deep-rose);
+    font-size: 28px;
+}
+
+
+/* 19.10 Next session */
+
+.next-session-image {
+    display: block;
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 12px;
+    margin-bottom: 18px;
+}
+
+.next-session-title {
+    font-family: var(--heading-font);
+    font-size: 24px;
+    color: var(--dark-brown);
+    margin-bottom: 10px;
+}
+
+.next-session-details {
+    color: var(--muted-text);
+    font-size: 14px;
+    line-height: 1.7;
+    margin-bottom: 8px;
+}
+
+
+/* 19.11 Empty dashboard states */
+
+.dashboard-empty {
+    text-align: center;
+    padding: 28px 20px;
+    background-color: var(--ivory);
+    border: 1px dashed var(--border);
+    border-radius: 12px;
+}
+
+.dashboard-empty h3 {
+    font-family: var(--heading-font);
+    color: var(--dark-brown);
+    font-size: 21px;
+    margin-bottom: 10px;
+}
+
+.dashboard-empty p {
+    color: var(--muted-text);
+    font-size: 14px;
+    max-width: 380px;
+    margin: 0 auto 18px;
+    line-height: 1.6;
+}
+
+.dashboard-empty p:last-child {
+    margin-bottom: 0;
+}
+
+
+/* 19.12 Upcoming booking list */
+
+.dashboard-booking-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 18px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.dashboard-booking-row:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.dashboard-booking-row h3 {
+    font-family: var(--heading-font);
+    font-size: 19px;
+    color: var(--dark-brown);
+    margin-bottom: 7px;
+}
+
+.dashboard-booking-row p {
+    font-size: 13px;
+    color: var(--muted-text);
+    margin-bottom: 4px;
+}
+
+.dashboard-booking-row .status-badge {
+    flex-shrink: 0;
+}
+
+
+/* 19.13 Recent notifications */
+
+.dashboard-notification {
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+    padding: 17px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.dashboard-notification:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.notification-indicator {
+    width: 10px;
+    height: 10px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background-color: var(--border);
+    margin-top: 6px;
+}
+
+.dashboard-notification.unread .notification-indicator {
+    background-color: var(--deep-rose);
+}
+
+.dashboard-notification-content {
+    flex: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.dashboard-notification h3 {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--dark-brown);
+    margin-bottom: 6px;
+}
+
+.dashboard-notification p {
+    font-size: 13px;
+    line-height: 1.6;
+    color: var(--muted-text);
+    margin-bottom: 6px;
+}
+
+.dashboard-notification time {
+    font-size: 11px;
+    color: var(--muted-text);
+}
+
+
+/* 19.14 Photographic quick actions */
+
+.dashboard-action-card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    background-color: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+    text-decoration: none;
+    transition: var(--transition);
+}
+
+.dashboard-action-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 30px rgba(68, 51, 52, 0.12);
+}
+
+.dashboard-action-card img {
+    display: block;
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+}
+
+.dashboard-action-content {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    padding: 22px;
+}
+
+.dashboard-action-content h3 {
+    font-family: var(--heading-font);
+    color: var(--dark-brown);
+    font-size: 21px;
+    margin-bottom: 10px;
+}
+
+.dashboard-action-content p {
+    color: var(--muted-text);
+    font-size: 13px;
+    line-height: 1.6;
+    margin-bottom: 18px;
+}
+
+.dashboard-action-content span {
+    color: var(--deep-rose);
+    font-size: 13px;
+    font-weight: 600;
+    margin-top: auto;
+}
+
+
+/* 19.15 Dashboard footer */
+
+.customer-footer {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    border-top: 1px solid var(--border);
+    margin-top: 40px;
+    padding: 22px 0 5px;
+    color: var(--muted-text);
+    font-size: 12px;
+}
+
+
+/* 19.16 Tablet responsiveness */
+
+@media (max-width: 1199.98px) {
+
+    .customer-layout {
+        grid-template-columns: 215px minmax(0, 1fr);
+    }
+
+    .customer-main {
+        padding: 24px;
+    }
+
+    .dashboard-welcome-content {
+        padding: 30px;
+    }
+
+    .customer-page .dashboard-card {
+        padding: 22px;
+    }
+
+}
+
+
+/* 19.17 Mobile and collapsible navigation */
+
+@media (max-width: 991.98px) {
+
+    .customer-layout {
+        display: block;
+    }
+
+    .customer-sidebar {
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+        padding: 20px;
+    }
+
+    .customer-header-inner {
+        padding: 15px 20px;
+    }
+
+    .customer-header-actions {
+        gap: 12px;
+    }
+
+    .customer-main {
+        padding: 22px;
+    }
+
+}
+
+
+/* 19.18 Small mobile screens */
+
+@media (max-width: 575.98px) {
+
+    .customer-header-inner {
+        flex-wrap: wrap;
+        gap: 12px;
+        padding: 12px 15px;
+    }
+
+    .customer-header-actions {
+        width: 100%;
+        justify-content: space-between;
+        gap: 10px;
+    }
+
+    .customer-account-link {
+        max-width: 55%;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        font-size: 12px;
+        padding: 8px 12px;
+    }
+
+    .customer-notification-link {
+        font-size: 12px;
+    }
+
+    .customer-main {
+        padding: 16px;
+    }
+
+    .dashboard-welcome {
+        grid-template-columns: 1fr;
+    }
+
+    .dashboard-welcome-content {
+        padding: 28px 22px;
+    }
+
+    .dashboard-welcome h1 {
+        font-size: 2.2rem;
+    }
+
+    .dashboard-welcome-image {
+        height: 210px;
+        min-height: 0;
+    }
+
+    .profile-reminder {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 20px;
+    }
+
+    .customer-page .dashboard-card {
+        padding: 20px;
+    }
+
+    .customer-page .dashboard-heading {
+        font-size: 23px;
+    }
+
+    .customer-page .metric-value {
+        font-size: 40px;
+    }
+
+    .dashboard-section-header {
+        flex-wrap: wrap;
+    }
+
+    .dashboard-booking-row {
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    .dashboard-action-card img {
+        height: 200px;
+    }
+
+    .customer-footer {
+        flex-direction: column;
+        text-align: center;
+    }
+
+}
+
+
+/* 19.19 Reduced motion accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .customer-page .flow-meter-fill,
+    .customer-menu-link,
+    .dashboard-action-card {
+        transition: none;
+    }
+
+    .dashboard-action-card:hover {
+        transform: none;
+    }
+
+}

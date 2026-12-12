@@ -8,47 +8,682 @@
     <meta name="viewport"
           content="width=device-width, initial-scale=1.0">
 
-    <title>My StudioFlow</title>
+    <meta name="description"
+          content="Manage your StudioFlow bookings, credits and wellness progress.">
+
+    <title>My Dashboard | StudioFlow</title>
+
+    <link rel="icon"
+          type="image/svg+xml"
+          href="assets/images/favicon.svg">
 
     <link rel="stylesheet"
           href="assets/css/bootstrap.min.css">
 
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet"
+          href="style.css">
 
 </head>
 
-<body>
+<body class="customer-page">
 
-    <main class="container section-padding text-center">
+    <!-- Authentication feedback -->
 
-        <p class="section-label">
-            Your Wellness Journey
-        </p>
+    <div id="portalMessage"
+         class="container py-4"
+         role="status">
 
-        <h1 id="welcomeHeading" class="section-title">
-            Verifying authentication...
-        </h1>
+        Loading your wellness space...
 
-        <div id="dashboardContent" hidden>
+    </div>
 
-            <p>
-                Your customer dashboard is coming soon.
-            </p>
 
-            <a href="index.html" class="btn btn-outline-rose">
-                Explore StudioFlow
-            </a>
+    <!-- Protected customer portal -->
 
-            <button id="logoutButton"
-                    class="btn btn-rose">
-                Log out
-            </button>
+    <div id="customerPortal" hidden>
+
+
+        <!-- Customer header -->
+
+        <header class="customer-header">
+
+            <div class="container-fluid customer-header-inner">
+
+                <div class="d-flex align-items-center gap-3">
+
+                    <button type="button"
+                            class="btn btn-outline-rose d-lg-none"
+                            data-bs-toggle="collapse"
+                            data-bs-target="#customerSidebar"
+                            aria-controls="customerSidebar"
+                            aria-expanded="false">
+
+                        Menu
+
+                    </button>
+
+                    <a href="home.html"
+                       class="brand-name">
+
+                        StudioFlow
+
+                    </a>
+
+                </div>
+
+
+                <div class="customer-header-actions">
+
+                    <a href="notifications.html"
+                       class="customer-notification-link">
+
+                        Notifications
+
+                        <span id="notificationBadge"
+                              class="notification-count"
+                              hidden>
+                        </span>
+
+                    </a>
+
+                    <a href="profile.html"
+                       class="customer-account-link">
+
+                        <span id="customerHeaderName">
+                        </span>
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- Customer layout -->
+
+        <div class="customer-layout">
+
+
+            <!-- Shared sidebar -->
+
+            <aside id="customerSidebar"
+                   class="customer-sidebar collapse d-lg-block">
+
+                <div id="customerNavigation">
+                </div>
+
+            </aside>
+
+
+            <!-- Dashboard content -->
+
+            <main class="customer-main">
+
+
+                <!-- 1. Personalized welcome -->
+
+                <section class="dashboard-welcome">
+
+                    <div class="dashboard-welcome-content">
+
+                        <p class="section-label">
+                            Your Wellness Journey
+                        </p>
+
+                        <h1>
+                            Welcome back,
+                            <span id="welcomeName"></span>.
+                        </h1>
+
+                        <p>
+                            A little movement today,
+                            a stronger you tomorrow.
+                            Make time for yourself.
+                        </p>
+
+                        <a href="schedule.html"
+                           class="btn btn-rose">
+
+                            Find Your Next Class
+
+                        </a>
+
+                    </div>
+
+                    <img src="assets/images/studio detailes.jpeg"
+                         alt="A peaceful corner of the StudioFlow studio"
+                         class="dashboard-welcome-image">
+
+                </section>
+
+
+                <!-- 2. Profile completion reminder -->
+
+                <section id="profileReminder"
+                         class="profile-reminder"
+                         hidden>
+
+                    <div>
+
+                        <h2>
+                            Make your experience personal.
+                        </h2>
+
+                        <p>
+                            Complete your profile so you can
+                            find sessions that suit your needs.
+                        </p>
+
+                    </div>
+
+                    <a href="profile.html"
+                       class="btn btn-outline-rose">
+
+                        Complete My Profile
+
+                    </a>
+
+                </section>
+
+
+                <!-- 3. Dashboard statistics -->
+
+                <section class="dashboard-section"
+                         aria-label="Account overview">
+
+                    <div class="row g-3">
+
+
+                        <!-- Available credits -->
+
+                        <div class="col-md-4">
+
+                            <article class="dashboard-card overview-card">
+
+                                <p class="metric-label">
+                                    Available Credits
+                                </p>
+
+                                <div id="availableCredits"
+                                     class="metric-value">
+
+                                    &mdash;
+
+                                </div>
+
+                                <p id="activePacks"
+                                   class="overview-description">
+
+                                    Loading class packs...
+
+                                </p>
+
+                                <a href="wallet.html"
+                                   class="dashboard-text-link">
+
+                                    Manage Credits &rarr;
+
+                                </a>
+
+                            </article>
+
+                        </div>
+
+
+                        <!-- Upcoming bookings -->
+
+                        <div class="col-md-4">
+
+                            <article class="dashboard-card overview-card">
+
+                                <p class="metric-label">
+                                    Upcoming Bookings
+                                </p>
+
+                                <div id="upcomingCount"
+                                     class="metric-value">
+
+                                    &mdash;
+
+                                </div>
+
+                                <p class="overview-description">
+                                    Your confirmed future sessions
+                                </p>
+
+                                <a href="bookings.html"
+                                   class="dashboard-text-link">
+
+                                    My Bookings &rarr;
+
+                                </a>
+
+                            </article>
+
+                        </div>
+
+
+                        <!-- Active waitlist -->
+
+                        <div class="col-md-4">
+
+                            <article class="dashboard-card overview-card">
+
+                                <p class="metric-label">
+                                    Waitlisted Sessions
+                                </p>
+
+                                <div id="waitlistCount"
+                                     class="metric-value">
+
+                                    &mdash;
+
+                                </div>
+
+                                <p class="overview-description">
+                                    Sessions you are waiting to join
+                                </p>
+
+                                <a href="waitlist.html"
+                                   class="dashboard-text-link">
+
+                                    My Waitlist &rarr;
+
+                                </a>
+
+                            </article>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+                <!-- 4. Flow Meter and next session -->
+
+                <section class="dashboard-section">
+
+                    <div class="row g-4">
+
+
+                        <!-- Flow Meter -->
+
+                        <div class="col-xl-6">
+
+                            <article class="dashboard-card h-100">
+
+                                <p class="section-label">
+                                    Consistency Over Perfection
+                                </p>
+
+                                <h2 class="dashboard-heading">
+                                    Your Flow Meter
+                                </h2>
+
+                                <p id="progressWeek"
+                                   class="dashboard-muted">
+
+                                    Loading weekly progress...
+
+                                </p>
+
+
+                                <!-- Progress percentage -->
+
+                                <div class="flow-meter-heading">
+
+                                    <span>
+                                        Weekly Goal
+                                    </span>
+
+                                    <strong id="flowPercentage">
+                                        &mdash;
+                                    </strong>
+
+                                </div>
+
+
+                                <!-- Accessible progress indicator -->
+
+                                <div id="flowMeter"
+                                     class="flow-meter"
+                                     role="progressbar"
+                                     aria-label="Weekly attendance progress"
+                                     aria-valuemin="0"
+                                     aria-valuemax="100">
+
+                                    <div id="flowMeterFill"
+                                         class="flow-meter-fill"
+                                         style="width: 0%">
+                                    </div>
+
+                                </div>
+
+
+                                <p id="flowAttendance"
+                                   class="flow-attendance">
+                                </p>
+
+                                <p id="flowMessage"
+                                   class="dashboard-muted">
+                                </p>
+
+
+                                <!-- Weekly breakdown -->
+
+                                <div class="row g-3 mt-2">
+
+                                    <div class="col-6">
+
+                                        <div class="flow-breakdown">
+
+                                            <span>
+                                                Pilates
+                                            </span>
+
+                                            <strong id="weeklyPilates">
+                                                &mdash;
+                                            </strong>
+
+                                        </div>
+
+                                    </div>
+
+                                    <div class="col-6">
+
+                                        <div class="flow-breakdown">
+
+                                            <span>
+                                                Yoga
+                                            </span>
+
+                                            <strong id="weeklyYoga">
+                                                &mdash;
+                                            </strong>
+
+                                        </div>
+
+                                    </div>
+
+                                </div>
+
+                                <a href="progress.html"
+                                   class="dashboard-text-link d-inline-block mt-4">
+
+                                    View My Progress &rarr;
+
+                                </a>
+
+                            </article>
+
+                        </div>
+
+
+                        <!-- Next session -->
+
+                        <div class="col-xl-6">
+
+                            <article class="dashboard-card h-100">
+
+                                <p class="section-label">
+                                    Make Time For Yourself
+                                </p>
+
+                                <h2 class="dashboard-heading">
+                                    Your Next Session
+                                </h2>
+
+                                <div id="nextSessionContainer"
+                                     aria-live="polite">
+
+                                    <p class="dashboard-muted">
+                                        Loading your next session...
+                                    </p>
+
+                                </div>
+
+                            </article>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+                <!-- 5. Upcoming bookings -->
+
+                <section class="dashboard-section">
+
+                    <article class="dashboard-card">
+
+                        <div class="dashboard-section-header">
+
+                            <div>
+
+                                <p class="section-label">
+                                    Your Schedule
+                                </p>
+
+                                <h2 class="dashboard-heading">
+                                    Upcoming Bookings
+                                </h2>
+
+                            </div>
+
+                            <a href="bookings.html"
+                               class="dashboard-text-link">
+
+                                View All &rarr;
+
+                            </a>
+
+                        </div>
+
+                        <div id="upcomingBookingsContainer"
+                             aria-live="polite">
+
+                            <p class="dashboard-muted">
+                                Loading your bookings...
+                            </p>
+
+                        </div>
+
+                    </article>
+
+                </section>
+
+
+                <!-- 6. Recent notifications -->
+
+                <section class="dashboard-section">
+
+                    <article class="dashboard-card">
+
+                        <div class="dashboard-section-header">
+
+                            <div>
+
+                                <p class="section-label">
+                                    Stay Connected
+                                </p>
+
+                                <h2 class="dashboard-heading">
+                                    Recent Notifications
+                                </h2>
+
+                            </div>
+
+                            <a href="notifications.html"
+                               class="dashboard-text-link">
+
+                                View All &rarr;
+
+                            </a>
+
+                        </div>
+
+                        <div id="recentNotificationsContainer"
+                             aria-live="polite">
+
+                            <p class="dashboard-muted">
+                                Loading your notifications...
+                            </p>
+
+                        </div>
+
+                    </article>
+
+                </section>
+
+
+                <!-- 7. Quick actions -->
+
+                <section class="dashboard-section">
+
+                    <p class="section-label">
+                        Your Next Step
+                    </p>
+
+                    <h2 class="dashboard-heading">
+                        Make the Most of StudioFlow
+                    </h2>
+
+                    <div class="row g-3">
+
+
+                        <!-- Browse sessions -->
+
+                        <div class="col-md-4">
+
+                            <a href="schedule.html"
+                               class="dashboard-action-card">
+
+                                <img src="assets/images/reformer pilates.jpeg"
+                                     alt="Reformer Pilates equipment"
+                                     loading="lazy">
+
+                                <div class="dashboard-action-content">
+
+                                    <h3>
+                                        Find Your Flow
+                                    </h3>
+
+                                    <p>
+                                        Explore available sessions.
+                                    </p>
+
+                                    <span>
+                                        Book a Class &rarr;
+                                    </span>
+
+                                </div>
+
+                            </a>
+
+                        </div>
+
+
+                        <!-- Class packs -->
+
+                        <div class="col-md-4">
+
+                            <a href="wallet.html"
+                               class="dashboard-action-card">
+
+                                <img src="assets/images/group session.jpeg"
+                                     alt="Group wellness session"
+                                     loading="lazy">
+
+                                <div class="dashboard-action-content">
+
+                                    <h3>
+                                        Invest in Yourself
+                                    </h3>
+
+                                    <p>
+                                        Discover flexible class packs.
+                                    </p>
+
+                                    <span>
+                                        Explore Class Packs &rarr;
+                                    </span>
+
+                                </div>
+
+                            </a>
+
+                        </div>
+
+
+                        <!-- Progress -->
+
+                        <div class="col-md-4">
+
+                            <a href="progress.html"
+                               class="dashboard-action-card">
+
+                                <img src="assets/images/yoga.jpeg"
+                                     alt="Mindful yoga practice"
+                                     loading="lazy">
+
+                                <div class="dashboard-action-content">
+
+                                    <h3>
+                                        Celebrate Your Progress
+                                    </h3>
+
+                                    <p>
+                                        Every session counts.
+                                    </p>
+
+                                    <span>
+                                        My Progress &rarr;
+                                    </span>
+
+                                </div>
+
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+                <!-- Dashboard footer -->
+
+                <footer class="customer-footer">
+
+                    <span>
+                        StudioFlow &copy; 2026
+                    </span>
+
+                    <span>
+                        Move with intention. Live in balance.
+                    </span>
+
+                </footer>
+
+            </main>
 
         </div>
 
-    </main>
+    </div>
+
+
+    <!-- Local JavaScript files -->
+
+    <script src="assets/js/bootstrap.bundle.min.js"></script>
 
     <script src="config.js"></script>
+
+    <script src="customer.js"></script>
+
     <script src="home.js"></script>
 
 </body>
