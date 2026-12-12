@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Credit Adjustments | StudioFlow</title>
+
+    <link rel="stylesheet" href="assets/css/bootstrap.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="admin-page">
+
+    <div id="creditsLoading" class="container py-4">
+        Loading customer credits...
+    </div>
+
+    <div id="creditsPortal" hidden>
+
+        <header class="admin-header">
+
+            <div class="d-flex align-items-center gap-3">
+
+                <button class="btn btn-outline-rose d-lg-none"
+                        data-bs-toggle="collapse"
+                        data-bs-target="#adminSidebar">
+                    Menu
+                </button>
+
+                <a href="admin.html" class="brand-name">
+                    StudioFlow
+                </a>
+
+                <span class="admin-header-label">
+                    Studio Management
+                </span>
+
+            </div>
+
+            <div class="admin-account">
+
+                <div>
+                    <strong id="adminHeaderName"></strong>
+                    <small>Administrator</small>
+                </div>
+
+                <div id="adminAvatar" class="admin-avatar"></div>
+
+            </div>
+
+        </header>
+
+        <div class="admin-layout">
+
+            <aside id="adminSidebar"
+                   class="admin-sidebar collapse d-lg-block">
+
+                <div id="adminNavigation"></div>
+
+            </aside>
+
+            <main class="admin-main">
+
+                <section class="admin-welcome">
+
+                    <div>
+
+                        <p class="section-label">
+                            Financial Management
+                        </p>
+
+                        <h1>Credit Adjustments</h1>
+
+                        <p>
+                            Manage customer credit balances and
+                            record authorised adjustments.
+                        </p>
+
+                    </div>
+
+                    <button id="refreshCredits"
+                            class="btn btn-outline-rose">
+                        Refresh
+                    </button>
+
+                </section>
+
+                <div id="creditsMessage"
+                     class="alert mt-4"
+                     role="status"
+                     hidden>
+                </div>
+
+                <!-- Credit overview -->
+
+                <section class="admin-kpi-grid mt-4">
+
+                    <article class="admin-kpi-card">
+
+                        <p class="admin-kpi-label">
+                            Approved Packages
+                        </p>
+
+                        <h2 id="approvedCreditPacks"
+                            class="admin-kpi-value">
+                            —
+                        </h2>
+
+                    </article>
+
+                    <article class="admin-kpi-card">
+
+                        <p class="admin-kpi-label">
+                            Unexpired Packages
+                        </p>
+
+                        <h2 id="activeCreditPacks"
+                            class="admin-kpi-value">
+                            —
+                        </h2>
+
+                    </article>
+
+                    <article class="admin-kpi-card">
+
+                        <p class="admin-kpi-label">
+                            Available Credits
+                        </p>
+
+                        <h2 id="totalAvailableCredits"
+                            class="admin-kpi-value">
+                            —
+                        </h2>
+
+                    </article>
+
+                    <article class="admin-kpi-card">
+
+                        <p class="admin-kpi-label">
+                            Expired Packages
+                        </p>
+
+                        <h2 id="expiredCreditPacks"
+                            class="admin-kpi-value">
+                            —
+                        </h2>
+
+                    </article>
+
+                </section>
+
+                <!-- Customer credit records -->
+
+                <section class="admin-panel mt-4">
+
+                    <div class="admin-panel-heading">
+
+                        <h2>Customer Credit Balances</h2>
+
+                    </div>
+
+                    <div class="management-filters">
+
+                        <input id="creditSearch"
+                               type="search"
+                               class="form-control"
+                               placeholder="Search customer, email or package..."
+                               aria-label="Search customer packages">
+
+                        <select id="creditStatusFilter"
+                                class="form-select"
+                                aria-label="Filter packages">
+
+                            <option value="all">
+                                All approved packages
+                            </option>
+
+                            <option value="active">
+                                Unexpired packages
+                            </option>
+
+                            <option value="expired">
+                                Expired packages
+                            </option>
+
+                            <option value="empty">
+                                Unexpired packages with no credits
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                    <p id="creditRecordCount"
+                       class="management-result-count">
+                    </p>
+
+                    <div id="creditRecords"></div>
+
+                </section>
+
+                <section class="admin-panel mt-4">
+
+                    <div class="admin-panel-heading">
+
+                        <h2>Adjustment Guidelines</h2>
+
+                    </div>
+
+                    <p>
+                        Credit adjustments are intended for authorised
+                        corrections, compensation and administrative
+                        balance management.
+                    </p>
+
+                    <ul class="mb-0">
+
+                        <li>
+                            Only approved and unexpired packages
+                            belonging to active customers can be adjusted.
+                        </li>
+
+                        <li>
+                            Every adjustment requires a valid reason.
+                        </li>
+
+                        <li>
+                            Credit balances cannot become negative.
+                        </li>
+
+                        <li>
+                            Adjustments are recorded in the
+                            credit transaction history.
+                        </li>
+
+                        <li>
+                            Customers receive a notification
+                            after a successful adjustment.
+                        </li>
+
+                    </ul>
+
+                </section>
+
+            </main>
+
+        </div>
+
+    </div>
+
+    <!-- Credit adjustment modal -->
+
+    <div class="modal fade"
+         id="creditAdjustmentModal"
+         tabindex="-1"
+         aria-labelledby="creditAdjustmentTitle"
+         aria-hidden="true">
+
+        <div class="modal-dialog modal-dialog-centered">
+
+            <div class="modal-content management-modal">
+
+                <form id="creditAdjustmentForm">
+
+                    <div class="modal-header">
+
+                        <h5 class="modal-title"
+                            id="creditAdjustmentTitle">
+
+                            Adjust Customer Credits
+
+                        </h5>
+
+                        <button type="button"
+                                class="btn-close"
+                                data-bs-dismiss="modal"
+                                aria-label="Close">
+                        </button>
+
+                    </div>
+
+                    <div class="modal-body">
+
+                        <div id="creditAdjustmentMessage"
+                             class="alert"
+                             role="status"
+                             hidden>
+                        </div>
+
+                        <div class="finance-note mb-4">
+
+                            <strong id="adjustmentCustomer"></strong>
+
+                            <p id="adjustmentPackage"
+                               class="mb-1">
+                            </p>
+
+                            <small id="adjustmentReference"></small>
+
+                        </div>
+
+                        <div class="mb-3">
+
+                            <label for="creditAdjustmentType"
+                                   class="form-label">
+
+                                Adjustment Type
+
+                            </label>
+
+                            <select id="creditAdjustmentType"
+                                    class="form-select"
+                                    required>
+
+                                <option value="add">
+                                    Add Credits
+                                </option>
+
+                                <option value="deduct">
+                                    Deduct Credits
+                                </option>
+
+                            </select>
+
+                        </div>
+
+                        <div class="mb-3">
+
+                            <label for="creditAdjustmentAmount"
+                                   class="form-label">
+
+                                Number of Credits
+
+                            </label>
+
+                            <input id="creditAdjustmentAmount"
+                                   type="number"
+                                   class="form-control"
+                                   min="1"
+                                   max="2147483647"
+                                   step="1"
+                                   required>
+
+                        </div>
+
+                        <div class="mb-3">
+
+                            <label for="creditAdjustmentReason"
+                                   class="form-label">
+
+                                Reason for Adjustment
+
+                            </label>
+
+                            <textarea id="creditAdjustmentReason"
+                                      class="form-control"
+                                      rows="4"
+                                      maxlength="200"
+                                      required
+                                      placeholder="Enter the reason for this adjustment..."></textarea>
+
+                            <small id="creditReasonCount"
+                                   class="finance-muted">
+
+                                0 / 200
+
+                            </small>
+
+                        </div>
+
+                        <div class="finance-note">
+
+                            <div class="d-flex justify-content-between mb-2">
+
+                                <span>Current Balance</span>
+
+                                <strong id="currentCreditBalance">
+                                    —
+                                </strong>
+
+                            </div>
+
+                            <div class="d-flex justify-content-between mb-2">
+
+                                <span>Adjustment</span>
+
+                                <strong id="creditAdjustmentChange">
+                                    —
+                                </strong>
+
+                            </div>
+
+                            <hr>
+
+                            <div class="d-flex justify-content-between">
+
+                                <span>New Balance</span>
+
+                                <strong id="newCreditBalance">
+                                    —
+                                </strong>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <div class="modal-footer">
+
+                        <button type="button"
+                                class="btn btn-outline-rose"
+                                data-bs-dismiss="modal">
+
+                            Cancel
+
+                        </button>
+
+                        <button type="submit"
+                                id="saveCreditAdjustment"
+                                class="btn btn-rose"
+                                disabled>
+
+                            Confirm Adjustment
+
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <script src="assets/js/bootstrap.bundle.min.js"></script>
+    <script src="config.js"></script>
+    <script src="admin-common.js"></script>
+    <script src="admin-finance.js"></script>
+    <script src="admin-credits.js"></script>
+
+</body>
+
+</html>

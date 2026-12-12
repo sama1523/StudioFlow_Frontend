@@ -197,7 +197,7 @@ function renderAdminNavigation(activePage) {
 
                 ['purchases', 'admin-purchases.html', 'Purchase Requests'],
 
-                ['credits', 'admin-purchases.html?status=approved', 'Credit Adjustments']
+                ['credits', 'admin-credits.html', 'Credit Adjustments']
             ]
         },
 
@@ -223,6 +223,7 @@ function renderAdminNavigation(activePage) {
         'attendance',
         'packs',
         'purchases',
+        'credits',
         'policies'
     ]);
 
