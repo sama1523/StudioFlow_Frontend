@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Progress | StudioFlow</title>
+
+    <link rel="stylesheet" href="assets/css/bootstrap.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="customer-page">
+
+    <div id="portalMessage" class="container py-4" role="status">
+        Loading your progress...
+    </div>
+
+    <div id="customerPortal" hidden>
+
+        <header class="customer-header">
+
+            <div class="container-fluid customer-header-inner">
+
+                <div class="d-flex align-items-center gap-3">
+
+                    <button type="button"
+                            class="btn btn-outline-rose d-lg-none"
+                            data-bs-toggle="collapse"
+                            data-bs-target="#customerSidebar"
+                            aria-controls="customerSidebar"
+                            aria-expanded="false">
+                        Menu
+                    </button>
+
+                    <a href="home.html" class="brand-name">
+                        StudioFlow
+                    </a>
+
+                </div>
+
+                <div class="customer-header-actions">
+
+                    <a href="notifications.html"
+                       class="customer-notification-link">
+                        Notifications
+                        <span id="notificationBadge"
+                              class="notification-count"
+                              hidden></span>
+                    </a>
+
+                    <a href="profile.html"
+                       class="customer-account-link">
+                        <span id="customerHeaderName"></span>
+                    </a>
+
+                </div>
+
+            </div>
+
+        </header>
+
+        <div class="customer-layout">
+
+            <aside id="customerSidebar"
+                   class="customer-sidebar collapse d-lg-block">
+                <div id="customerNavigation"></div>
+            </aside>
+
+            <main class="customer-main">
+
+                <!-- 1. Welcome banner -->
+
+                <section class="bookings-banner">
+
+                    <div class="bookings-banner-content">
+
+                        <p class="section-label">
+                            Progress, Not Perfection
+                        </p>
+
+                        <h1>My Wellness Journey.</h1>
+
+                        <p>
+                            Every session is a step towards a stronger,
+                            healthier and more balanced you.
+                            Celebrate your consistency.
+                        </p>
+
+                        <a href="schedule.html" class="btn btn-rose">
+                            Find Your Next Session
+                        </a>
+
+                    </div>
+
+                    <img src="assets/images/yoga.jpeg"
+                         class="bookings-banner-image"
+                         alt="Yoga wellness practice">
+
+                </section>
+
+                <div id="progressMessage"
+                     class="alert mt-4"
+                     role="status"
+                     hidden></div>
+
+                <!-- 2. Weekly Flow Meter -->
+
+                <section class="progress-feature mt-4">
+
+                    <div class="progress-meter-panel">
+
+                        <p class="section-label">
+                            Your Weekly Flow
+                        </p>
+
+                        <h2 class="section-title">
+                            Flow Meter
+                        </h2>
+
+                        <p id="progressWeekRange"
+                           class="dashboard-muted">—</p>
+
+                        <div class="progress-battery"
+                             id="progressBattery"
+                             role="progressbar"
+                             aria-label="Weekly attendance goal progress"
+                             aria-valuemin="0"
+                             aria-valuemax="100"
+                             aria-valuenow="0">
+
+                            <div id="progressBatteryFill"
+                                 class="progress-battery-fill"></div>
+
+                            <strong id="progressPercentage">
+                                —
+                            </strong>
+
+                        </div>
+
+                        <h3 id="progressAttendance"
+                            class="mt-4">—</h3>
+
+                        <p id="progressMotivation"
+                           class="dashboard-muted"></p>
+
+                    </div>
+
+                    <!-- 3. Weekly goal -->
+
+                    <div class="progress-goal-panel">
+
+                        <p class="section-label">
+                            Make Time For Yourself
+                        </p>
+
+                        <h2 class="section-title">
+                            Your Weekly Goal
+                        </h2>
+
+                        <p>
+                            Choose how many sessions you would like
+                            to attend each week.
+                        </p>
+
+                        <form id="weeklyGoalForm">
+
+                            <label for="weeklyGoalInput"
+                                   class="form-label">
+                                Sessions per week
+                            </label>
+
+                            <input type="number"
+                                   id="weeklyGoalInput"
+                                   class="form-control"
+                                   min="1"
+                                   max="14"
+                                   step="1"
+                                   required>
+
+                            <small class="dashboard-muted">
+                                Choose between 1 and 14 sessions.
+                            </small>
+
+                            <button type="submit"
+                                    id="saveGoalButton"
+                                    class="btn btn-rose w-100 mt-3"
+                                    disabled>
+                                Update My Goal
+                            </button>
+
+                        </form>
+
+                        <div class="progress-remaining mt-4">
+
+                            <strong id="remainingSessions">—</strong>
+
+                            <span>
+                                Sessions remaining this week
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+                <!-- 4. Weekly activity breakdown -->
+
+                <section class="mt-5">
+
+                    <p class="section-label">
+                        Movement In Balance
+                    </p>
+
+                    <h2 class="section-title">
+                        This Week's Activity
+                    </h2>
+
+                    <div class="row g-4 mt-2">
+
+                        <div class="col-md-6">
+
+                            <article class="progress-activity-card">
+
+                                <img src="assets/images/reformer pilates.jpeg"
+                                     alt="Reformer Pilates">
+
+                                <div class="progress-activity-content">
+
+                                    <h3>Pilates</h3>
+
+                                    <strong id="weeklyPilates">—</strong>
+
+                                    <p>Sessions attended this week</p>
+
+                                </div>
+
+                            </article>
+
+                        </div>
+
+                        <div class="col-md-6">
+
+                            <article class="progress-activity-card">
+
+                                <img src="assets/images/yoga.jpeg"
+                                     alt="Yoga practice">
+
+                                <div class="progress-activity-content">
+
+                                    <h3>Yoga</h3>
+
+                                    <strong id="weeklyYoga">—</strong>
+
+                                    <p>Sessions attended this week</p>
+
+                                </div>
+
+                            </article>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+                <!-- 5. Overall attendance statistics -->
+
+                <section class="mt-5">
+
+                    <p class="section-label">
+                        Your Journey So Far
+                    </p>
+
+                    <h2 class="section-title">
+                        Overall Attendance
+                    </h2>
+
+                    <div class="row g-3 mt-2">
+
+                        <div class="col-6 col-xl-3">
+
+                            <div class="dashboard-card booking-metric">
+
+                                <span class="metric-label">
+                                    Sessions Attended
+                                </span>
+
+                                <strong id="totalAttended"
+                                        class="metric-value">—</strong>
+
+                            </div>
+
+                        </div>
+
+                        <div class="col-6 col-xl-3">
+
+                            <div class="dashboard-card booking-metric">
+
+                                <span class="metric-label">
+                                    No-Shows
+                                </span>
+
+                                <strong id="totalNoShows"
+                                        class="metric-value">—</strong>
+
+                            </div>
+
+                        </div>
+
+                        <div class="col-6 col-xl-3">
+
+                            <div class="dashboard-card booking-metric">
+
+                                <span class="metric-label">
+                                    Recorded Sessions
+                                </span>
+
+                                <strong id="totalRecorded"
+                                        class="metric-value">—</strong>
+
+                            </div>
+
+                        </div>
+
+                        <div class="col-6 col-xl-3">
+
+                            <div class="dashboard-card booking-metric">
+
+                                <span class="metric-label">
+                                    Attendance Rate
+                                </span>
+
+                                <strong id="attendanceRate"
+                                        class="metric-value">—</strong>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+                <!-- 6. Attendance history -->
+
+                <section class="mt-5">
+
+                    <div class="d-flex justify-content-between
+                                align-items-center flex-wrap gap-3">
+
+                        <div>
+
+                            <p class="section-label">
+                                Your Personal Record
+                            </p>
+
+                            <h2 class="section-title">
+                                Attendance History
+                            </h2>
+
+                        </div>
+
+                        <button id="refreshProgressButton"
+                                class="btn btn-outline-rose"
+                                type="button">
+                            Refresh Progress
+                        </button>
+
+                    </div>
+
+                    <div class="dashboard-card mt-4">
+
+                        <label for="attendanceFilter"
+                               class="form-label">
+                            Attendance Status
+                        </label>
+
+                        <select id="attendanceFilter"
+                                class="form-select mb-3">
+
+                            <option value="">All Records</option>
+                            <option value="attended">Attended</option>
+                            <option value="no_show">No-Show</option>
+
+                        </select>
+
+                        <p id="attendanceResultCount"
+                           class="dashboard-muted"></p>
+
+                        <div class="table-responsive">
+
+                            <table class="table studio-table align-middle">
+
+                                <thead>
+                                    <tr>
+                                        <th>Class</th>
+                                        <th>Instructor</th>
+                                        <th>Session Date</th>
+                                        <th>Category</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+
+                                <tbody id="attendanceHistoryBody"></tbody>
+
+                            </table>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+                <!-- 7. Progress explanation -->
+
+                <section class="progress-information mt-5">
+
+                    <h2 class="dashboard-heading">
+                        How Your Flow Meter Works
+                    </h2>
+
+                    <p>
+                        Your Flow Meter measures completed attendance
+                        against your personal weekly goal.
+                    </p>
+
+                    <p>
+                        Only sessions marked as attended by the studio
+                        contribute to your progress. Upcoming bookings,
+                        cancellations and no-shows do not increase it.
+                    </p>
+
+                    <p class="mb-0">
+                        Weekly progress follows the studio system's
+                        Monday–Sunday UTC reporting period.
+                        Your overall attendance history is retained.
+                    </p>
+
+                </section>
+
+            </main>
+
+        </div>
+
+    </div>
+
+    <script src="assets/js/bootstrap.bundle.min.js"></script>
+    <script src="config.js"></script>
+    <script src="customer.js"></script>
+    <script src="progress.js"></script>
+
+</body>
+</html>
