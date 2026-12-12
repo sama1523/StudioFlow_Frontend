@@ -555,3 +555,94 @@ img {
         animation: none !important;
     }
 }
+
+/* 17. Dynamic homepage components */
+
+#classesContainer,
+#instructorsContainer,
+#packagesContainer {
+    justify-content: center;
+    margin-top: 20px;
+}
+
+
+/* Instructor profiles */
+
+.instructor-image {
+    height: 360px;
+    object-position: center 25%;
+}
+
+.instructor-specialization {
+    color: var(--deep-rose);
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.qualification-label {
+    color: var(--dark-brown);
+    font-weight: 600;
+    font-size: 13px;
+    margin-bottom: 6px;
+}
+
+
+/* Class packs */
+
+.package-card {
+    border-top: 5px solid var(--rosewood);
+}
+
+.package-card .studio-card-body {
+    padding: 35px 25px;
+}
+
+.package-credits {
+    font-family: var(--heading-font);
+    font-size: 64px;
+    line-height: 1.2;
+    color: var(--deep-rose);
+    margin-top: 25px;
+}
+
+.package-price {
+    font-family: var(--heading-font);
+    font-size: 32px;
+    color: var(--dark-brown);
+    margin: 20px 0 8px;
+}
+
+
+/* Studio policies */
+
+.policy-description {
+    max-width: 850px;
+    margin-left: auto;
+    margin-right: auto;
+    background-color: var(--powder-pink);
+    border-radius: var(--radius);
+    padding: 25px;
+}
+
+.policy-description p {
+    margin-bottom: 0;
+}
+
+
+/* Responsive dynamic components */
+
+@media (max-width: 768px) {
+
+    .instructor-image {
+        height: 320px;
+    }
+
+    .package-credits {
+        font-size: 52px;
+    }
+
+    .package-price {
+        font-size: 28px;
+    }
+
+}
